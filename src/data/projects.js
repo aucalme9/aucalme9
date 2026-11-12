@@ -79,7 +79,7 @@ export const projects = [
     nextProject: 'audio-reacting', // [분류값] 상세 하단 "다음 프로젝트" (slug). 없으면 ''
     cover: '/assets/projects/project-01/cover/cover.jpg', // [미디어첨부]
     gallery: [],                                          // [미디어첨부] 예) '/assets/projects/project-01/result/still-01.jpg'
-    video: { youtubeId: '' },                             // [미디어첨부]
+    video: { youtubeId: '9qbRRj2YHtw' },                  // [미디어첨부]
     mapping: MAPPING(),          // [미디어첨부][내용수정] 상단 맵핑 미리보기
     fields: {
       overview: t(
