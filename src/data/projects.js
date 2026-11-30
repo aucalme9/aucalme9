@@ -33,6 +33,7 @@
 //     - cover          : 카드 썸네일용 대표 이미지 1장
 //     - gallery[]      : 상세 페이지 스틸컷 슬라이드 (여러 장, 순서대로 표시)
 //     - video.youtubeId: 유튜브 '보기' URL 의  v=  뒤 11자리 값만  (예: 'dQw4w9WgXcQ')
+//     - video.src      : 유튜브 대신 사이트에 직접 올린 mp4 (100MB 이하). poster = 재생 전 표시 이미지
 //     - mapping.media  : 상단 3D 맵핑 미리보기에 씌울 mp4/webm/jpg (아래 MAPPING 설명)
 //   * 파일이 없거나 경로가 틀리면 자동으로 NO_SIGNAL 플레이스홀더로 대체됩니다.
 // ============================================================================
@@ -202,9 +203,19 @@ export const projects = [
     subtitle: t('공모전 출품 및 수상 프로젝트', 'Competition entry and award-winning project'),
     nextProject: 'outsourcing-project',
     cover: '/assets/projects/project-05/cover/cover.jpg',
-    gallery: [],
-    video: { youtubeId: '' },
-    mapping: MAPPING(),
+    gallery: [
+      '/assets/projects/project-05/result/still-01.jpg',
+      '/assets/projects/project-05/result/still-02.jpg',
+      '/assets/projects/project-05/result/still-03.jpg',
+      '/assets/projects/project-05/result/still-04.jpg',
+      '/assets/projects/project-05/result/still-05.jpg',
+    ],
+    video: {                 // 사이트에 올린 영상 파일 (1280×720 · 60fps · 1분). 유튜브 고화질 링크가 생기면 youtubeId 에 추가
+      youtubeId: '',
+      src: '/assets/projects/project-05/result/award.mp4',
+      poster: '/assets/projects/project-05/cover/cover.jpg',
+    },
+    mapping: MAPPING(undefined, { media: '/assets/projects/project-05/result/award.mp4' }), // 3D 맵핑에 같은 영상을 씌움
     fields: {
       overview: t('공모전 출품 및 수상 프로젝트.', 'A project entered in a competition and awarded.'),
       keyWork: [

@@ -282,6 +282,8 @@ const THEMES = {
     grid: [0x3c3c44, 0x29292f], structure: 0x1a1a1e, figure: 0x3c3c44,
     ambient: 0.28, hemi: 0.12, sun: 0.25, sunColor: 0xb8c0ff, shadows: false,
     spill: 1, bloom: { strength: 0.85, radius: 0.55, threshold: 0.18 }, screen: 1.25, beam: 0.028, gridOpacity: 1,
+    // 실제 프로젝트 영상(밝은 화면이 많음)을 씌웠을 때 — 디테일이 날아가지 않게 번짐을 약하게
+    bloomMedia: { strength: 0.35, radius: 0.35, threshold: 0.7 }, screenMedia: 1.0,
   },
   day: {
     bg: 0xd4d6da, fogNear: 34, fogFar: 95,
@@ -289,6 +291,7 @@ const THEMES = {
     grid: [0x8a8c92, 0x989aa0], structure: 0x4a4b52, figure: 0x55565e,
     ambient: 0.75, hemi: 0.9, sun: 2.4, sunColor: 0xfff4e6, shadows: true,
     spill: 0.15, bloom: { strength: 0.18, radius: 0.4, threshold: 0.75 }, screen: 1.0, beam: 0.0, gridOpacity: 0.45,
+    bloomMedia: { strength: 0.1, radius: 0.3, threshold: 0.85 }, screenMedia: 0.95,
   },
 }
 
@@ -348,6 +351,18 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
   source.onSwap = (tex) => {
     mats.screen.map = applyTex(tex)
     mats.screen.needsUpdate = true
+    // 테스트 패턴 → 실제 영상/이미지로 바뀌면 화면 밝기·번짐을 영상용 값으로
+    usingMedia = true
+    applyScreenLook()
+  }
+  let usingMedia = false
+  // 화면 밝기·번짐(bloom) — 낮/밤 + 테스트 패턴/실제 영상 조합에 맞춰 적용
+  const applyScreenLook = () => {
+    const th = THEMES[time]
+    if (!th || !bloom) return
+    const b = usingMedia ? th.bloomMedia : th.bloom
+    Object.assign(bloom, { strength: b.strength, radius: b.radius, threshold: b.threshold })
+    mats.screen.color.setScalar(usingMedia ? th.screenMedia : th.screen)
   }
 
   const modes = {}
@@ -400,8 +415,7 @@ export function createMappingEngine({ container, source, initialMode = 'split', 
     sun.color.setHex(th.sunColor)
     sun.castShadow = th.shadows
     spills.forEach((l) => { l.intensity = l.userData.base * th.spill })
-    Object.assign(bloom, { strength: th.bloom.strength, radius: th.bloom.radius, threshold: th.bloom.threshold })
-    mats.screen.color.setScalar(th.screen)
+    applyScreenLook()
     mats.beam.opacity = th.beam
     mats.beam.visible = th.beam > 0
   }

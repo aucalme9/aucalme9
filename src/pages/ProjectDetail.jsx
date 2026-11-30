@@ -190,7 +190,7 @@ export default function ProjectDetail() {
               [레이아웃조정] 갤러리:영상 2단 비율은 ProjectDetail.css → .project-detail__media */}
           <div className="project-detail__media" style={blockStyle(BLOCKS.media)}>
             <ProjectGallery key={project.slug} images={project.gallery} title={project.title[lang]} />
-            <ProjectVideo youtubeId={project.video?.youtubeId} />
+            <ProjectVideo youtubeId={project.video?.youtubeId} src={project.video?.src} poster={project.video?.poster} />
           </div>
 
           {/* 블럭: 본문
