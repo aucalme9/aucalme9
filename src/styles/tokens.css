@@ -45,8 +45,8 @@
   --space-6: 6rem;
   --space-7: 9rem;
 
-  --page-max: 1360px;
-  --gutter: clamp(16px, 3vw, 40px);
+  --page-max: 2400px;   /* 16:9 데스크톱 폭을 다 쓰고, 울트라와이드에서만 멈춤 */
+  --gutter: clamp(16px, 4vw, 120px);
   --measure: 62ch;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
