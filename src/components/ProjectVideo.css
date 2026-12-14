@@ -1,0 +1,99 @@
+/* 상세 페이지 영상 — 구조는 ProjectVideo.jsx */
+
+.project-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: #000;
+}
+.project-video iframe,
+.project-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: #000;
+}
+.project-video--empty {
+  display: grid;
+  place-items: center;
+  color: var(--c-ink-2);
+  background: var(--c-sunk);
+}
+
+/* 하이라이트 / 전체 영상 전환 */
+.project-video__bar { margin-top: 12px; }
+.project-video__parts { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 여러 편 — 썸네일 카드 */
+.pv-clips {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.pv-clip {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 0 var(--space-2);
+  padding: 8px;
+  text-align: left;
+  border-radius: var(--r-panel);
+  background: var(--c-panel);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  transition: box-shadow var(--t), background var(--t);
+}
+.pv-clip:hover { box-shadow: inset 0 0 0 1px var(--c-ink); }
+.pv-clip.is-on { box-shadow: inset 0 0 0 2px var(--c-beam); }
+.pv-clip__thumb {
+  position: relative;
+  grid-row: 1 / 3;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+.pv-clip__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.pv-clip:hover .pv-clip__thumb img { transform: scale(1.05); }
+.pv-clip__state {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+.pv-clip.is-on .pv-clip__state { background: var(--c-beam); color: var(--c-beam-ink); }
+.pv-clip__info { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+.pv-clip__n { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+.pv-clip__t { font-size: var(--fs-small); color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.pv-clip__bar {
+  grid-column: 2;
+  height: 4px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+  background: var(--c-sunk);
+  overflow: hidden;
+}
+.pv-clip__bar i {
+  display: block;
+  height: 100%;
+  background: var(--c-beam);
+  transform-origin: left;
+  transition: transform 250ms linear;
+}
+
+@media (max-width: 640px) {
+  .project-video { border-radius: var(--r-panel); }
+  .pv-clips { grid-template-columns: 1fr; }
+  .pv-clip { grid-template-columns: 7rem 1fr; }
+}

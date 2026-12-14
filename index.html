@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- [내용수정] 브라우저 탭 제목 / 검색결과·공유 시 제목 -->
+    <title>이재훈 (LEE JAEHOON) — PORTFOLIO</title>
+    <!-- [내용수정] 검색결과·SNS 공유 시 표시되는 사이트 설명 문구 -->
+    <meta name="description" content="미디어 아티스트 · 테크니컬 아티스트 이재훈의 포트폴리오 — 외주 · 수상 · 졸업전시 · 업무 자동화. TouchDesigner 기반 오디오 리액티브 · 인터랙티브 영상과 AutoLISP 도면 자동화." />
+    <!-- SNS·메신저로 링크 공유 시 표시되는 제목/설명 -->
+    <meta property="og:title" content="이재훈 (LEE JAEHOON) — PORTFOLIO" />
+    <meta property="og:description" content="Media Artist / Technical Artist — 외주 · 수상 · 졸업전시 · 자동화 작업 모음" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aucalme9.github.io/aucalme9/" />
+    <meta property="og:site_name" content="이재훈 (LEE JAEHOON) — PORTFOLIO" />
+    <meta property="og:locale" content="ko_KR" />
+    <!-- 링크 공유 시 미리보기 이미지 (public/og-image.png, 1200×630) — 주소는 전체 URL 이어야 함 -->
+    <meta property="og:image" content="https://aucalme9.github.io/aucalme9/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="이재훈 (LEE JAEHOON) — 공간을 감각하고, 시스템으로 구현한다." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://aucalme9.github.io/aucalme9/og-image.png" />
+    <meta name="author" content="이재훈 (LEE JAEHOON)" />
+    <link rel="canonical" href="https://aucalme9.github.io/aucalme9/" />
+
+    <!-- 탭 아이콘 / 홈 화면 아이콘 (LJH) — public/ 폴더의 png -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ecedf1" />
+
+    <!-- 글꼴은 사이트에 포함 — src/main.jsx 의 import 참고 -->
+    <!-- 저장된 라이트/다크 모드를 화면이 그려지기 전에 적용 (깜빡임 방지). 기본값은 src/theme/ThemeContext.jsx -->
+    <script>
+      try {
+        var t = localStorage.getItem('lumen-theme')
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'
+      } catch (e) { document.documentElement.dataset.theme = 'light' }
+    </script>
+  </head>
+  <body>
+    <noscript>이재훈 (LEE JAEHOON) 포트폴리오 — 이 사이트는 JavaScript 를 켜야 볼 수 있습니다. 연락: acmnull@gmail.com</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

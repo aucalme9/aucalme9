@@ -1,0 +1,81 @@
+/*
+  디자인 토큰 — "Projection surface"
+  밝은 면(Lumen)에 빛(Beam)이 떨어지는 프로젝션 스크린을 바탕으로 한 팔레트.
+  어두운 모드는 조명이 꺼진 전시장(Graphite).
+
+  [색상변경] --c-* 값만 바꾸면 전체에 반영 (이름은 그대로 두세요)
+  [글자크기] --fs-* (clamp(최소, 유동, 최대))
+  [둥글기]   --r-media(사진·영상) > --r-panel(면) > --r-pill(버튼)
+*/
+
+:root {
+  /* ── 라이트 (기본) ── */
+  --c-bg: #ecedf1;          /* Lumen — 페이지 바탕 */
+  --c-bg-rgb: 236, 237, 241;
+  --c-panel: #f7f7f9;       /* 떠 있는 면 */
+  --c-sunk: #e1e2e8;        /* 눌린 면·자리표시 */
+  --c-line: rgba(18, 19, 24, 0.12);
+  --c-ink: #121318;         /* Ink — 본문 */
+  --c-ink-2: #4b4d57;       /* 보조 글 */
+  --c-haze: #8a8c97;        /* Haze — 흐린 글 */
+  --c-beam: #2f49ff;        /* Beam — 단 하나의 포인트 색 */
+  --c-beam-ink: #ffffff;    /* Beam 위 글자 */
+  --c-glass: rgba(247, 247, 249, 0.62);
+  --c-glass-edge: rgba(255, 255, 255, 0.9);
+  --c-shadow: 0 1px 1px rgba(18, 19, 24, 0.04), 0 12px 32px -12px rgba(18, 19, 24, 0.22);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Pretendard Variable', Pretendard, sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-lead: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  --fs-h1: clamp(3rem, 1rem + 8vw, 9.5rem);
+
+  --r-media: 28px;
+  --r-panel: 20px;
+  --r-pill: 999px;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --space-7: 9rem;
+
+  --page-max: 1360px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --measure: 62ch;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t: 220ms var(--ease-out);
+
+  /* 맵핑 3D 뷰어 높이 (불러오는 동안의 칸도 같은 값) */
+  --mapping-h: clamp(440px, 74vh, 780px);
+
+  color-scheme: light;
+}
+
+/* ── 다크 — 조명이 꺼진 전시장 ── */
+:root[data-theme='dark'] {
+  --c-bg: #1c1d22;          /* Graphite */
+  --c-bg-rgb: 28, 29, 34;
+  --c-panel: #24252b;
+  --c-sunk: #17181c;
+  --c-line: rgba(236, 237, 241, 0.12);
+  --c-ink: #ecedf1;
+  --c-ink-2: #b4b6c0;
+  --c-haze: #858894;
+  --c-beam: #6f83ff;
+  --c-beam-ink: #0c0d12;
+  --c-glass: rgba(36, 37, 43, 0.6);
+  --c-glass-edge: rgba(255, 255, 255, 0.14);
+  --c-shadow: 0 1px 1px rgba(0, 0, 0, 0.2), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@media (max-width: 640px) {
+  :root { --mapping-h: clamp(360px, 64vh, 540px); }
+}
