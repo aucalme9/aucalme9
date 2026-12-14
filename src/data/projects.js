@@ -1,5 +1,5 @@
 // ============================================================================
-//  프로젝트 데이터 (외주 / 수상 / 졸업전시 / 자동화 4개 수록)
+//  프로젝트 데이터 (외주 / 수상 / 졸업전시 / 오디오 리액티브 스터디 / 자동화 5개 수록)
 //  이 파일의 값만 교체하면 홈 · 목록 · 상세 페이지 전체에 자동 반영됩니다.
 //
 //  ── 무엇을 어디서 바꾸나 ──────────────────────────────────────────────
@@ -19,7 +19,7 @@
 //
 //  ── 이미지 / 영상 파일 넣는 위치 [미디어첨부] ────────────────────────
 //   public/assets/projects/<폴더>/{cover|process|result}/파일명
-//     폴더: outsourcing (외주) / award (수상) / graduation (졸업전시) / ald (자동화)
+//     폴더: outsourcing (외주) / award (수상) / graduation (졸업전시) / audio-study (스터디) / ald (자동화)
 //   경로는 '/assets/projects/award/result/still-01.jpg' 처럼 public 다음부터 적습니다.
 //     - cover          : 썸네일 · 영상 재생 전 이미지로 쓰는 대표 이미지 1장 (스틸컷 중 하나를 그대로 지정해도 됨)
 //     - gallery[]      : 상세 페이지 스틸컷 (여러 장, 순서대로 표시)
@@ -174,7 +174,7 @@ export const projects = [
       '2025 협성대학교 실내디자인학과 졸업전시회 — 전시 영상',
       '2025 Hyupsung University Interior Design graduation exhibition — exhibition video',
     ),
-    nextProject: 'ald-autolinedata',
+    nextProject: 'audio-reactive-study',
     cover: '/assets/projects/graduation/result/still-02.jpg',
     gallery: [
       '/assets/projects/graduation/result/still-01.jpg',
@@ -217,11 +217,83 @@ export const projects = [
       ],
     },
   },
-  // ── 04 — ALD (AutoLineData) — 업무 자동화 ─────────────────────────────
+  // ── 04 — AUDIO REACTIVE STUDY (개인 스터디 · 영상 4편) ──────────────────
+  //  [미디어첨부] 아래 경로에 파일 이름 그대로 넣으면 바로 표시됩니다.
+  //     public/assets/projects/audio-study/result/td-01.mp4, td-02.mp4, ply-01.mp4, ply-02.mp4
+  //     썸네일: 같은 폴더 td-01.jpg … ply-02.jpg / 대표 이미지(cover): ply-01.jpg
+  {
+    slug: 'audio-reactive-study',
+    index: '04',
+    year: '',                      // 제작 연도 입력 (비우면 숨김)
+    categoryLabel: t('Personal Study / Audio Reactive', 'Personal Study / Audio Reactive'),
+    tools: ['TouchDesigner', 'Point Cloud (PLY)', 'MIDI Controller'],
+    role: t(
+      '개인 스터디 — 비주얼 전담, 음악은 작곡하는 친구와 협업',
+      'Personal study — visuals by me, music in collaboration with a composer friend',
+    ),
+    title: t('Audio Reactive Study', 'Audio Reactive Study'),
+    subtitle: t(
+      'TouchDesigner로 소리에 반응하는 법을 익혀 간 네 편의 기록',
+      'Four pieces documenting how I learned to make visuals respond to sound in TouchDesigner',
+    ),
+    nextProject: 'ald-autolinedata',
+    cover: '/assets/projects/audio-study/result/ply-01.jpg',
+    video: {                 // 4편 — 플레이어 아래 카드로 전환, 끝나면 다음 편 자동 재생
+      src: [
+        '/assets/projects/audio-study/result/td-01.mp4',
+        '/assets/projects/audio-study/result/td-02.mp4',
+        '/assets/projects/audio-study/result/ply-01.mp4',
+        '/assets/projects/audio-study/result/ply-02.mp4',
+      ],
+      thumbs: [
+        '/assets/projects/audio-study/result/td-01.jpg',
+        '/assets/projects/audio-study/result/td-02.jpg',
+        '/assets/projects/audio-study/result/ply-01.jpg',
+        '/assets/projects/audio-study/result/ply-02.jpg',
+      ],
+      poster: '/assets/projects/audio-study/result/td-01.jpg',
+    },
+    // 스터디 흐름 — 그래픽 → 반응 → 포인트 클라우드 → 손으로 연주 → 협업
+    flow: {
+      nodes: [
+        { id: 'td', label: 'TD GRAPHICS', sub: t('TouchDesigner 안에서 그래픽부터 제작', 'Graphics built from scratch in TouchDesigner'), col: 0, row: 0, type: 'source' },
+        { id: 'ply', label: 'PLY SCAN', sub: t('포인트 클라우드(.ply) 불러오기', 'Point clouds imported as .ply'), col: 0, row: 2, type: 'source' },
+        { id: 'audio', label: 'AUDIO ANALYSIS', sub: t('레벨 · 주파수 대역 → 반응 값', 'Level & frequency bands → drivers'), col: 1, row: 0, type: 'process' },
+        { id: 'react', label: 'REACT', sub: t('소리 → 형태 · 색 · 움직임 연결', 'Sound mapped to form, colour, motion'), col: 2, row: 1, type: 'process' },
+        { id: 'midi', label: 'MIDI CONTROL', sub: t('컨트롤러로 실시간 조작', 'Live control from a MIDI controller'), col: 3, row: 0, type: 'process' },
+        { id: 'music', label: 'COMPOSER', sub: t('작곡하는 친구의 음악', 'Music by a composer friend'), col: 3, row: 2, type: 'source' },
+        { id: 'out', label: 'VIDEO ×4', sub: t('TD 2편 · PLY 2편', '2 TD-only · 2 with PLY'), col: 4, row: 1, type: 'output' },
+      ],
+      edges: [['td', 'audio'], ['ply', 'react'], ['audio', 'react'], ['react', 'midi'], ['midi', 'out'], ['music', 'out']],
+    },
+    fields: {
+      overview: t(
+        '외주나 공모전과 별개로, 오디오 리액티브 비주얼을 스스로 익히기 위해 진행한 스터디입니다. TouchDesigner 안에서 그래픽부터 반응까지 직접 만드는 것으로 시작해, 포인트 클라우드(PLY)를 접목하고, MIDI 컨트롤러로 비주얼을 손으로 조작하는 데까지 범위를 넓혔습니다. 마지막에는 작곡하는 친구와 함께 음악과 영상을 맞춰 보며 한 편의 작업으로 완성하는 경험을 했습니다.',
+        'Separate from client work and competitions, this is a study I ran to teach myself audio-reactive visuals. It began with building everything — graphics and reactions — inside TouchDesigner, then grew to bring in point clouds (PLY) and to play the visuals by hand with a MIDI controller. Finally, I worked with a composer friend, matching music and image to finish pieces together.',
+      ),
+      process: t(
+        '1단계 — TouchDesigner만으로 그래픽을 만들고, 소리의 레벨과 주파수 대역을 값으로 뽑아 형태 · 색 · 움직임에 하나씩 연결하며 반응의 기본을 익혔습니다(영상 01 · 02). 2단계 — 직접 만든 그래픽 대신 포인트 클라우드(.ply)를 불러와, 실재하는 형태가 소리에 따라 흩어지고 모이는 표현을 시도했습니다(영상 03 · 04). 3단계 — MIDI 컨트롤러를 연결해 미리 짠 반응 위에 손으로 강약과 전환을 더하며, 영상을 연주하듯 다루는 방법을 익혔습니다. 4단계 — 작곡하는 친구와 곡의 구조를 함께 보며, 어느 구간에서 무엇이 반응할지 맞춰 영상을 만들었습니다.',
+        'Stage 1 — Built graphics in TouchDesigner alone, extracted level and frequency bands from the sound, and connected them one by one to form, colour and motion to learn the basics of reactivity (videos 01 · 02). Stage 2 — Swapped hand-built graphics for point clouds (.ply), trying out real-world forms that scatter and gather with the sound (videos 03 · 04). Stage 3 — Hooked up a MIDI controller to add dynamics and transitions by hand on top of the programmed reactions, learning to handle the visuals like an instrument. Stage 4 — Went through the song structure with a composer friend and matched which elements respond in which section.',
+      ),
+      result: t(
+        '오디오 리액티브 영상 4편 — TouchDesigner 단독 작업 2편, PLY 포인트 클라우드 접목 2편. 이 스터디에서 익힌 스템별 반응 설계와 실시간 조작 방식은 이후 외주 작업의 바탕이 되었습니다.',
+        'Four audio-reactive videos — two made entirely in TouchDesigner and two built on PLY point clouds. The per-element reaction design and live control learned here became the groundwork for later client work.',
+      ),
+      keyWork: [
+        t('TouchDesigner만으로 그래픽 제작부터 오디오 반응까지 구성', 'Graphics through audio reaction, built entirely in TouchDesigner'),
+        t('레벨 · 주파수 대역별 값을 형태 · 색 · 움직임에 나눠 연결', 'Level and frequency bands split across form, colour and motion'),
+        t('PLY 포인트 클라우드를 불러와 소리에 반응하도록 접목', 'PLY point clouds brought in and made to react to sound'),
+        t('MIDI 컨트롤러 연결 — 반응 위에 손으로 강약 · 전환을 더하는 실시간 조작', 'MIDI controller — live dynamics and transitions layered by hand'),
+        t('작곡하는 친구와 곡 구조에 맞춘 협업 영상 제작', 'Collaborative videos matched to song structure with a composer friend'),
+      ],
+    },
+  },
+
+  // ── 05 — ALD (AutoLineData) — 업무 자동화 ─────────────────────────────
   //  도면 캡처는 쓰지 않음 (터널명 · 도면번호 · 발주처 노출 방지) — 대표 이미지는 단계 구성도
   {
     slug: 'ald-autolinedata',
-    index: '04',
+    index: '05',
     year: '2026',
     categoryLabel: t('Automation / CAD Tooling', 'Automation / CAD Tooling'),
     tools: ['AutoLISP', 'AutoCAD LT 2027'],

@@ -251,6 +251,6 @@ export const strings = {
   // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
   footer: {
     // 작업 분류 한 줄 — 푸터와 작업 목록 제목 아래에 같이 쓰임
-    categories: { ko: '외주, 수상, 졸업전시, 업무 자동화', en: 'Client work, an award, a graduation show and workflow automation' },
+    categories: { ko: '외주, 수상, 졸업전시, 오디오 리액티브 스터디, 업무 자동화', en: 'Client work, an award, a graduation show, an audio-reactive study and workflow automation' },
   },
 }
