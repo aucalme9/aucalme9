@@ -73,10 +73,12 @@ h1, h2, h3 {
   padding: 0 1.15em;
   border-radius: var(--r-pill);
   border: 1px solid var(--c-line);
-  background: var(--c-panel);
-  font-family: var(--font-display);
+  background: transparent;
+  font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 0.9375rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   transition: background var(--t), color var(--t), border-color var(--t), transform var(--t);
 }
@@ -92,9 +94,12 @@ h1, h2, h3 {
   align-items: center;
   padding: 0.3em 0.8em;
   border-radius: var(--r-pill);
-  background: var(--c-sunk);
+  border: 1px solid var(--c-line);
   color: var(--c-ink-2);
-  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
   line-height: 1.4;
   white-space: nowrap;
 }

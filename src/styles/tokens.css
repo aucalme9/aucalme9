@@ -22,9 +22,10 @@
   --c-beam-ink: #ffffff;    /* Beam 위 글자 */
   --c-glass: rgba(247, 247, 249, 0.62);
   --c-glass-edge: rgba(255, 255, 255, 0.9);
-  --c-shadow: 0 1px 1px rgba(18, 19, 24, 0.04), 0 12px 32px -12px rgba(18, 19, 24, 0.22);
+  --c-shadow: none;
 
   --font-display: 'Bricolage Grotesque Variable', 'Pretendard Variable', Pretendard, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
   --font-body: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
 
   --fs-body: 1.0625rem;
@@ -33,9 +34,9 @@
   --fs-h2: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
   --fs-h1: clamp(3rem, 1rem + 8vw, 9.5rem);
 
-  --r-media: 28px;
-  --r-panel: 20px;
-  --r-pill: 999px;
+  --r-media: 0;
+  --r-panel: 0;
+  --r-pill: 0;   /* 실험적 톤 — 모서리 둥글기 없음 */
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -60,19 +61,19 @@
 
 /* ── 다크 — 조명이 꺼진 전시장 ── */
 :root[data-theme='dark'] {
-  --c-bg: #1c1d22;          /* Graphite */
-  --c-bg-rgb: 28, 29, 34;
-  --c-panel: #24252b;
-  --c-sunk: #17181c;
-  --c-line: rgba(236, 237, 241, 0.12);
-  --c-ink: #ecedf1;
-  --c-ink-2: #b4b6c0;
-  --c-haze: #858894;
-  --c-beam: #6f83ff;
-  --c-beam-ink: #0c0d12;
-  --c-glass: rgba(36, 37, 43, 0.6);
-  --c-glass-edge: rgba(255, 255, 255, 0.14);
-  --c-shadow: 0 1px 1px rgba(0, 0, 0, 0.2), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  --c-bg: #0a0a0a;          /* 꺼진 전시장 — 거의 검정 */
+  --c-bg-rgb: 10, 10, 10;
+  --c-panel: #0a0a0a;
+  --c-sunk: #161616;
+  --c-line: rgba(237, 237, 237, 0.14);
+  --c-ink: #ededed;
+  --c-ink-2: #a3a3a3;
+  --c-haze: #6b6b6b;
+  --c-beam: #c8ff2e;        /* 형광 라임 — 단 하나의 포인트 색 */
+  --c-beam-ink: #0a0a0a;
+  --c-glass: rgba(10, 10, 10, 0.72);
+  --c-glass-edge: transparent;
+  --c-shadow: none;
   color-scheme: dark;
 }
 

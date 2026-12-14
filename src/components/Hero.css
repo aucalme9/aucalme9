@@ -6,7 +6,7 @@
 @property --w { syntax: '<number>'; inherits: false; initial-value: 84; }
 @property --g { syntax: '<number>'; inherits: false; initial-value: 560; }
 
-.hx { padding-top: clamp(84px, 11vh, 120px); }
+.hx { padding-top: 61px; }
 
 .hx__stage {
   position: relative;
@@ -14,6 +14,7 @@
   overflow: hidden;
   border-radius: var(--r-media);
   background: #fff;
+  margin-inline: calc(50% - 50vw);   /* 화면 끝까지 */
   view-transition-name: hero-stage;
 }
 :root[data-theme='dark'] .hx__stage { background: #000; }
@@ -102,7 +103,7 @@
   letter-spacing: -0.025em;
 }
 .hx__side { display: flex; flex-direction: column; gap: var(--space-2); padding-top: 0.4em; }
-.hx__role { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; }
+.hx__role { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-beam); }
 .hx__desc { max-width: 46ch; }
 
 .hx__reel { display: flex; flex-direction: column; gap: 10px; margin-top: var(--space-1); }

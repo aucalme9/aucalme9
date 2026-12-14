@@ -3,7 +3,7 @@
 //  [색상변경] 실제 색은 src/styles/tokens.css 의 :root(라이트) / :root[data-theme='dark'](다크)
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
-const DEFAULT_THEME = 'light'
+const DEFAULT_THEME = 'dark'
 const STORAGE_KEY = 'lumen-theme'
 
 function readSaved() {
@@ -22,7 +22,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1c1d22' : '#ecedf1')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#ecedf1')
     try { localStorage.setItem(STORAGE_KEY, theme) } catch { /* 저장 불가 환경은 무시 */ }
   }, [theme])
 

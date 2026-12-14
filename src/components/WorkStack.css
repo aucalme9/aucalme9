@@ -1,71 +1,77 @@
-/* 쌓이는 작업 카드 — 구조는 WorkStack.jsx
-   [위치조정] 카드가 멈추는 높이: .ws__item 의 top (카드마다 14px 씩 아래 → 뒤 카드 모서리가 보임) */
+/* 작업 모자이크 — 구조는 WorkStack.jsx
+   [간격] .ws 의 gap / [비율] .ws__item(첫 칸은 --first) 의 aspect-ratio */
 
-.ws { display: flex; flex-direction: column; gap: var(--space-4); }
-
-.ws__item {
-  --cover: 0;
-  position: sticky;
-  top: calc(84px + var(--i) * 14px);
+.ws {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-inline: calc(50% - 50vw);   /* 컨테이너를 벗어나 화면 끝까지 */
 }
+.ws__item { aspect-ratio: 4 / 3; }
+.ws__item:first-child,
+.ws__item:nth-child(even):last-child { grid-column: 1 / -1; aspect-ratio: 21 / 9; }   /* 마지막 칸이 혼자 남으면 가로 전체 */
 
 .ws__card {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 12px;
-  height: min(78vh, 700px);
-  min-height: 460px;
-  padding: 12px;
-  border-radius: var(--r-media);
-  background: var(--c-panel);
-  box-shadow: inset 0 0 0 1px var(--c-line), var(--c-shadow);
-  transform-origin: 50% 0;
-  transform: scale(calc(1 - var(--cover) * 0.05));
-  filter: brightness(calc(1 - var(--cover) * 0.18));
-  transition: box-shadow var(--t);
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-sunk);
+  color: #ededed;
 }
 
-.ws__media {
-  position: relative;
-  overflow: hidden;
-  border-radius: calc(var(--r-media) - 12px);
-  background: var(--c-sunk);
-}
+.ws__media { position: absolute; inset: 0; }
 .ws__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 900ms var(--ease-out);
+  transition: transform 1200ms var(--ease-out), filter 600ms var(--ease-out);
+  filter: saturate(0.85) brightness(0.8);
 }
-.ws__card:hover .ws__media img { transform: scale(1.035); }
+.ws__card:hover .ws__media img { transform: scale(1.04); filter: none; }
 .ws__empty { width: 100%; height: 100%; background: var(--c-sunk); }
 
+/* 글자 — 이미지 위, 아래쪽 그라데이션 */
 .ws__body {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-3) var(--space-2) var(--space-2);
+  justify-content: space-between;
+  padding: clamp(16px, 2vw, 36px);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, transparent 60%);
+  pointer-events: none;
 }
+.ws__meta, .ws__tools, .ws__go {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ws__meta { order: -1; display: flex; gap: 1.5em; }
+.ws__meta span:first-child { color: var(--c-beam); }
 .ws__title {
   margin-top: auto;
-  font-size: clamp(2.5rem, 1rem + 4.4vw, 5.5rem);
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 5rem);
+  transition: color var(--t);
 }
-.ws__sub { font-size: var(--fs-lead); line-height: 1.35; max-width: 28ch; }
-.ws__tools { font-size: var(--fs-small); }
-.ws__go { align-self: flex-start; margin-top: var(--space-1); }
-.ws__card:hover .ws__go { background: var(--c-beam); border-color: var(--c-beam); color: var(--c-beam-ink); }
+.ws__item:first-child .ws__title { font-size: clamp(3rem, 1rem + 6vw, 8.5rem); }
+.ws__sub { margin-top: 0.4em; font-size: var(--fs-lead); line-height: 1.3; max-width: 32ch; }
+.ws__tools { margin-top: 1em; opacity: 0.7; }
+.ws__go {
+  position: absolute;
+  top: clamp(16px, 2vw, 36px);
+  right: clamp(16px, 2vw, 36px);
+  color: var(--c-beam);
+  opacity: 0;
+  translate: -8px 0;
+  transition: opacity var(--t), translate var(--t);
+}
+.ws__card:hover .ws__title { color: var(--c-beam); }
+.ws__card:hover .ws__go, .ws__card:focus-visible .ws__go { opacity: 1; translate: 0 0; }
 
 @media (max-width: 900px) {
-  .ws__item { top: calc(76px + var(--i) * 10px); }
-  .ws__card { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: auto; min-height: 0; }
-  .ws__media { aspect-ratio: 16 / 10; }
-  .ws__body { padding: var(--space-2) var(--space-1) var(--space-1); }
-  .ws__title { margin-top: var(--space-1); }
-}
-@media (max-width: 640px) {
-  .ws { gap: var(--space-3); }
-  .ws__item { top: calc(16px + var(--i) * 8px); }
-  .ws__card { border-radius: var(--r-panel); padding: 8px; gap: 8px; }
-  .ws__media { border-radius: calc(var(--r-panel) - 8px); aspect-ratio: 4 / 3; }
-  .ws__sub { font-size: 1.125rem; }
+  .ws { grid-template-columns: 1fr; }
+  .ws__item, .ws__item:first-child, .ws__item:nth-child(even):last-child { aspect-ratio: 4 / 5; }
+  .ws__go { display: none; }   /* 칸 전체가 링크 */
 }
