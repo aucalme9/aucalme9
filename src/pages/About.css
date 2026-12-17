@@ -10,6 +10,27 @@
 }
 .ab-statement strong { color: var(--c-ink); font-weight: 700; }
 
+/* 자기소개 문장 + 사진 — 검은 옷이 배경에 묻히지 않게 포인트 색 판 위에 */
+.ab-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 30%);
+  gap: var(--space-5);
+  align-items: end;
+}
+.ab-photo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--c-beam);
+}
+.ab-photo img { width: 72%; height: auto; translate: 0 18%; }   /* 의자 아래쪽은 판 밖으로 잘라냄 */
+@media (max-width: 900px) {
+  .ab-intro { grid-template-columns: 1fr; }
+  .ab-photo { max-width: 420px; }
+}
+
 .ab-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-4); }
 
 .ab-two {
