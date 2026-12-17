@@ -1,6 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext'
 import { strings } from '../i18n/strings'
-import { asset } from '../utils/asset'
 import './Pages.css'
 import './About.css'
 
@@ -33,8 +32,6 @@ export default function About() {
             <p className="pg-head__note muted">{strings.hero.role[lang]}</p>
           </header>
 
-          <div className="ab-intro">
-          <div>
           <p className="ab-statement"><RichText text={t.body[lang]} /></p>
           <ul className="ab-links">
             {strings.contact.links.map((l) => (
@@ -45,12 +42,6 @@ export default function About() {
               </li>
             ))}
           </ul>
-          </div>
-          {/* [사진교체] public/assets/about/profile.webp (배경 지운 사진) */}
-          <figure className="ab-photo">
-            <img src={asset('/assets/about/profile.webp')} alt={strings.profile.name} loading="lazy" decoding="async" />
-          </figure>
-          </div>
 
           <div className="ab-two">
             <section>
