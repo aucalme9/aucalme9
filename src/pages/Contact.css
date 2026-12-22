@@ -1,79 +1,11 @@
 /* 연락 — 구조는 Contact.jsx */
-
-.ct-mail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  padding: clamp(24px, 4vw, 56px);
-  border-radius: var(--r-media);
-  background: var(--c-beam);
-  color: var(--c-beam-ink);
-}
-.ct-mail__addr {
-  flex: 1 1 100%;
-  font-size: clamp(2rem, 0.6rem + 6.6vw, 7.5rem);
-  overflow-wrap: anywhere;
-}
-.ct-mail__addr:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
-.ct-mail .pill { background: var(--c-beam-ink); color: var(--c-beam); border-color: transparent; }
-
-.ct-grid {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
-}
-.ct-h { font-size: 1.375rem; letter-spacing: -0.015em; margin-bottom: var(--space-2); }
-
-.ct-docs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.ct-doc {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 180px;
-  padding: var(--space-3);
-  border-radius: var(--r-panel);
-  background: var(--c-panel);
-  box-shadow: inset 0 0 0 1px var(--c-line);
-  transition: box-shadow var(--t);
-}
-.ct-doc:hover { box-shadow: inset 0 0 0 2px var(--c-ink); }
-.ct-doc__name { font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem); margin-top: auto; }
-.ct-doc__icon {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--c-sunk);
-  transition: background var(--t), color var(--t);
-}
-.ct-doc:hover .ct-doc__icon { background: var(--c-beam); color: var(--c-beam-ink); }
-
-.ct-links { display: flex; flex-direction: column; }
-.ct-link {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--c-line);
-  transition: color var(--t);
-}
-.ct-links li:first-child .ct-link { border-top: 1px solid var(--c-line); }
-.ct-link__name { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; }
-.ct-link:hover .ct-link__name { color: var(--c-beam); }
-
-@media (max-width: 900px) {
-  .ct-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 640px) {
-  .ct-mail { border-radius: var(--r-panel); }
-  .ct-docs { grid-template-columns: 1fr; }
-  .ct-doc { min-height: 140px; }
-}
+.ct { --ax: 38%; min-height: calc(100svh - var(--hd-h) - 7rem); display: flex; flex-direction: column; justify-content: space-between; }
+.ct-open { padding: clamp(2rem, 9vh, 7rem) var(--gutter) var(--space-4); }
+.ct-body { font-size: var(--fs-lead); font-weight: 600; line-height: 1.4; }
+/* 메일 주소가 화면 폭에 꼭 맞는 크기 */
+.ct-mail { display: block; margin: 0.35em 0 0.3em -0.04em; font-size: calc((100vw - 2 * var(--gutter)) / 10.9); white-space: nowrap; letter-spacing: -0.02em; }
+.ct-mail:hover { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+.ct-copy { min-height: 44px; font-weight: 700; }
+.ct-list { display: grid; gap: 0.9rem; }
+.ct-item { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 1.25rem; }
+.ct-item .display { font-size: var(--fs-h2); }

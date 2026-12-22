@@ -22,7 +22,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#ecedf1')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#c6c8c6')
     try { localStorage.setItem(STORAGE_KEY, theme) } catch { /* 저장 불가 환경은 무시 */ }
   }, [theme])
 

@@ -19,8 +19,8 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 
 // 낮/밤과 상관없는 고정 색 (배경·바닥·격자·구조물 색은 아래 THEMES 에서 낮/밤별로)
 const COLORS = {
-  frame: 0x1c1d22,
-  purple: 0x2f49ff,
+  frame: 0x1a1a1a,
+  spill: 0xffffff,
 }
 
 const CAMERA_PRESETS = {
@@ -254,7 +254,7 @@ function buildWalls(mats) {
 const BUILDERS = { split: buildSplit, dome: buildDome, walls: buildWalls }
 
 // ── 화면에서 주변으로 번지는 빛 (모드별 포인트 조명) ───────────────────────
-//  [밝기조정] intensity 값. 화면 콘텐츠 색(보라)에 맞춘 은은한 반사광입니다.
+//  [밝기조정] intensity 값. 화면에서 번지는 은은한 반사광입니다.
 const SPILL = {
   split: [{ pos: [0, 3.2, 1.2], intensity: 45, distance: 20 }],
   dome: [0, 1, 2, 3].map((k) => {
@@ -270,19 +270,19 @@ const SPILL = {
 //             bloom = 화면이 빛나 보이는 정도(strength), screen = 화면 밝기 배율, beam = 프로젝터 빛줄기 진하기
 const THEMES = {
   night: {
-    bg: 0x1c1d22, fogNear: 20, fogFar: 48,
-    floor: 0x0d0d10, floorRough: 0.55, floorMetal: 0.35,
-    grid: 0x3c3c44, structure: 0x1a1a1e, figure: 0x3c3c44,
-    ambient: 0.28, hemi: 0.12, sun: 0.25, sunColor: 0xb3bdff, shadows: false,
-    spill: 1, bloom: { strength: 0.85, radius: 0.55, threshold: 0.18 }, screen: 1.25, beam: 0.028, gridOpacity: 1,
+    bg: 0x000000, fogNear: 20, fogFar: 48,
+    floor: 0x0c0c0c, floorRough: 0.55, floorMetal: 0.35,
+    grid: 0x2e2e2e, structure: 0x1a1a1a, figure: 0x3a3a3a,
+    ambient: 0.28, hemi: 0.12, sun: 0.25, sunColor: 0xffffff, shadows: false,
+    spill: 0.45, bloom: { strength: 0.85, radius: 0.55, threshold: 0.18 }, screen: 1.25, beam: 0.028, gridOpacity: 1,
     // 실제 프로젝트 영상(밝은 화면이 많음)을 씌웠을 때 — 디테일이 날아가지 않게 번짐을 약하게
     bloomMedia: { strength: 0.35, radius: 0.35, threshold: 0.7 }, screenMedia: 1.0,
   },
   day: {
-    bg: 0xdcdde3, fogNear: 34, fogFar: 95,
+    bg: 0xc6c8c6, fogNear: 34, fogFar: 95,
     floor: 0xa3a5aa, floorRough: 0.92, floorMetal: 0,
     grid: 0x8a8c92, structure: 0x4a4b52, figure: 0x55565e,
-    ambient: 0.75, hemi: 0.9, sun: 2.4, sunColor: 0xfff4e6, shadows: true,
+    ambient: 0.75, hemi: 0.9, sun: 2.4, sunColor: 0xffffff, shadows: true,
     spill: 0.15, bloom: { strength: 0.18, radius: 0.4, threshold: 0.75 }, screen: 1.0, beam: 0.0, gridOpacity: 0.45,
     bloomMedia: { strength: 0.1, radius: 0.3, threshold: 0.85 }, screenMedia: 0.95,
   },
@@ -342,7 +342,7 @@ export function createMappingEngine({ container, source, modes: modeList = Objec
     figure: new THREE.MeshStandardMaterial({ roughness: 0.9 }),
     // 프로젝터 빛줄기 — 더해지는(additive) 반투명 면
     beam: new THREE.MeshBasicMaterial({
-      color: 0x7b8cff, transparent: true, side: THREE.DoubleSide,
+      color: 0xffffff, transparent: true, side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
     }),
   }
@@ -372,7 +372,7 @@ export function createMappingEngine({ container, source, modes: modeList = Objec
       if (o.isMesh && o.material !== mats.beam) { o.castShadow = true; o.receiveShadow = o.material !== mats.screen }
     })
     SPILL[k].forEach(({ pos, intensity, distance }) => {
-      const l = new THREE.PointLight(COLORS.purple, intensity, distance, 2)
+      const l = new THREE.PointLight(COLORS.spill, intensity, distance, 2)
       l.position.set(...pos)
       l.userData.base = intensity
       g.add(l)
@@ -552,17 +552,5 @@ export function createMappingEngine({ container, source, modes: modeList = Objec
       renderer.forceContextLoss()   // GPU 메모리를 바로 돌려줌 (프로젝트를 옮겨 다녀도 쌓이지 않게)
       renderer.domElement.remove()
     },
-  }
-}
-
-// WebGL 사용 가능 여부 (불가하면 UI 에서 안내 박스로 대체)
-export function hasWebGL() {
-  try {
-    const c = document.createElement('canvas')
-    const gl = c.getContext('webgl2') || c.getContext('webgl')
-    gl?.getExtension('WEBGL_lose_context')?.loseContext()   // 확인용 컨텍스트는 바로 반납
-    return !!gl
-  } catch {
-    return false
   }
 }

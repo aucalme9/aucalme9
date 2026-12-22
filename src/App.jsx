@@ -37,7 +37,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link pill" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>
+      <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>
         Skip to content
       </a>
       <Header />

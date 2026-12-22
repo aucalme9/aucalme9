@@ -54,6 +54,7 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [] }) {
   // 탭: 영상 파일들 (+ 유튜브 전체 버전)
   const tabs = [...files, ...(files.length && youtubeId ? [YT] : [])]
   const [i, setI] = useState(0)
+  const [missing, setMissing] = useState(false)   // 파일이 아직 올라오지 않은 영상
   const videoRef = useRef(null)
   const bars = useRef([])                  // 카드별 진행 막대 — 재생 중엔 리렌더 없이 직접 갱신
   const clips = files.length > 1           // 여러 편이면 썸네일 카드 방식
@@ -63,6 +64,7 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [] }) {
 
   const go = (n) => {
     setI(n)
+    setMissing(false)
     bars.current.forEach((_, k) => setBar(k, 0))
     if (tabs[n] !== YT) requestAnimationFrame(() => videoRef.current?.play().catch(() => {}))
   }
@@ -76,7 +78,7 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [] }) {
     const cur = tabs[i]
     return (
       <div className="project-video-wrap">
-        <div className="project-video">
+        <div className={`project-video${missing ? ' is-missing' : ''}`}>
           {cur === YT ? (
             <YouTube id={youtubeId} />
           ) : (
@@ -86,13 +88,15 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [] }) {
               key={cur}
               src={asset(cur)}
               poster={i === 0 ? asset(poster) : undefined}
-              controls
+              controls={!missing}
+              onError={() => setMissing(true)}
               playsInline
               preload="metadata"
               onEnded={() => { if (i < files.length - 1) go(i + 1) }}
               onTimeUpdate={clips ? (e) => setBar(i, e.currentTarget.currentTime / (e.currentTarget.duration || 1)) : undefined}
             />
           )}
+          {missing && <p className="project-video__missing">{T.empty[lang]}</p>}
         </div>
         {/* 여러 편: 썸네일 카드 */}
         {cards && (
@@ -102,8 +106,8 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [] }) {
               return (
                 <button key={f} role="tab" aria-selected={on} className={`pv-clip${on ? ' is-on' : ''}`} onClick={() => go(n)}>
                   <span className="pv-clip__thumb">
-                    {thumbs[n] && <img src={asset(thumbs[n])} alt="" loading="lazy" />}
-                    <span className="pv-clip__state">{on ? T.nowPlaying[lang] : T.play[lang]}</span>
+                    {thumbs[n] && <img src={asset(thumbs[n])} alt="" loading="lazy" onError={(e) => { e.currentTarget.hidden = true }} />}
+                    <span className="pv-clip__state">{missing ? '' : on ? T.nowPlaying[lang] : T.play[lang]}</span>
                   </span>
                   <span className="pv-clip__info">
                     <span className="pv-clip__n">{T.clip[lang]} {n + 1}</span>
@@ -119,7 +123,7 @@ export default function ProjectVideo({ youtubeId, src, poster, thumbs = [] }) {
           <div className="project-video__bar">
             <div className="project-video__parts" role="tablist">
               {tabs.map((t, n) => (
-                <button key={n} role="tab" aria-selected={n === i} className="pill" onClick={() => go(n)}>
+                <button key={n} role="tab" aria-selected={n === i} className="pv-tab" onClick={() => go(n)}>
                   {tabLabel(t, n)}
                 </button>
               ))}

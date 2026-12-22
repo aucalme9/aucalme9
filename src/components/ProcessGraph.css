@@ -1,105 +1,40 @@
 /* 프로세스 노드 그래프 — 구조는 ProcessGraph.jsx (노드 크기를 바꾸면 JSX 의 NODE 도 같이) */
-
-.pg {
-  overflow: hidden;
-  border-radius: var(--r-media);
-  background: var(--c-panel);
-  box-shadow: inset 0 0 0 1px var(--c-line);
-}
 .pg__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-
-.pg__field {
-  position: relative;
-  user-select: none;
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--c-ink) 18%, transparent) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-  background-position: 11px 11px;
-}
+.pg__field { position: relative; user-select: none; }
 
 .pg__lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.pg__wire {
-  fill: none;
-  stroke: var(--c-beam);
-  stroke-width: 1.5;
-  opacity: 0.45;
-  transition: opacity 200ms ease, stroke-width 200ms ease;
-}
+.pg__wire { fill: none; stroke: var(--c-ink); stroke-width: 6; transition: opacity 200ms linear; }
 .pg__signal {
   fill: none;
-  stroke: var(--c-beam);
+  stroke: var(--c-bg);
   stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 2 26;
-  animation: pg-flow 1.6s linear infinite;
+  stroke-dasharray: 10 46;
+  animation: pg-flow 2s linear infinite;
 }
-@keyframes pg-flow { to { stroke-dashoffset: -28; } }
+@keyframes pg-flow { to { stroke-dashoffset: -56; } }
 .pg__field.is-paused .pg__signal { animation-play-state: paused; }
-
-.pg__field.is-focus .pg__wire { opacity: 0.15; }
-.pg__field.is-focus .pg__signal { opacity: 0.12; }
-.pg__lines .is-on .pg__wire { opacity: 1; stroke-width: 2.2; }
-.pg__lines .is-on .pg__signal { opacity: 1; }
+.pg__field.is-focus g:not(.is-on) .pg__wire { opacity: 0.2; }
 
 .pg-node {
   position: absolute;
   left: 0;
   top: 0;
-  width: 172px;
-  height: 74px;
+  width: 190px;
+  height: 96px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 5px;
   padding: 0 14px;
-  border-radius: 16px;
   background: var(--c-bg);
-  box-shadow: inset 0 0 0 1px var(--c-line), 0 6px 16px -10px rgba(0, 0, 0, 0.4);
+  border: 6px solid var(--c-ink);
   cursor: grab;
-  touch-action: none;
-  transition: box-shadow 160ms ease;
+  touch-action: pan-x;
 }
 .pg-node:active { cursor: grabbing; }
-.pg-node--output { background: var(--c-beam); color: var(--c-beam-ink); }
-.pg-node--output .pg-node__sub { color: inherit; opacity: 0.85; }
-.pg-node.is-on { box-shadow: inset 0 0 0 2px var(--c-beam), 0 10px 24px -12px rgba(0, 0, 0, 0.5); }
+.pg-node--source { border-width: 2px; }
+.pg-node--output, .pg-node.is-on { background: var(--c-ink); color: var(--c-bg); }
+.pg-node__head { font-family: var(--font-display); font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
+.pg-node__sub { font-size: 0.8125rem; line-height: 1.35; font-weight: 500; }
 
-.pg-node__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-.pg-node__n { display: none; }
-.pg-node__sub {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--c-ink-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.pg-node__port {
-  position: absolute;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  translate: 0 -50%;
-  border-radius: 50%;
-  background: var(--c-panel);
-  box-shadow: inset 0 0 0 2px var(--c-beam);
-}
-.pg-node__port--in { left: -5px; }
-.pg-node__port--out { right: -5px; }
-
-@media (max-width: 640px) {
-  .pg { border-radius: var(--r-panel); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pg__signal { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .pg__signal { animation: none; } }

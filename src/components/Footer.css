@@ -1,28 +1,9 @@
 .ft {
-  margin-top: var(--space-5);
-  border-top: 1px solid var(--c-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: var(--space-4) var(--gutter);
+  font-weight: 500;
 }
-.ft__inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: var(--space-2) var(--space-4);
-  padding-top: var(--space-5);
-  padding-bottom: var(--space-4);
-}
-.ft__mail {
-  grid-column: 1 / -1;
-  font-size: clamp(2rem, 1rem + 5vw, 5.5rem);
-  overflow-wrap: anywhere;
-  transition: color var(--t);
-}
-.ft__mail:hover { color: var(--c-beam); }
-.ft__links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--font-display); font-weight: 500; }
-.ft__links a { transition: color var(--t); }
-.ft__links a:hover { color: var(--c-beam); }
-.ft__fine { font-size: var(--fs-small); text-align: right; }
-
-@media (max-width: 640px) {
-  .ft__inner { grid-template-columns: 1fr; padding-bottom: 104px; }   /* 아래쪽 메뉴에 가리지 않게 */
-  .ft__fine { text-align: left; }
-}
+.ft__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
