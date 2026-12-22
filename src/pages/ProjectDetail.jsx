@@ -1,10 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { strings } from '../i18n/strings'
-import { getProjectBySlug } from '../data/projects'
+import { getProjectBySlug, projects } from '../data/projects'
 import ProjectVideo from '../components/ProjectVideo'
 import ProcessGraph from '../components/ProcessGraph'
+import RoomView from '../components/RoomView'
+import Dim from '../components/Dim'
 import WhenNear from '../components/WhenNear'
 import { asset } from '../utils/asset'
 import './ProjectDetail.css'
@@ -12,150 +14,115 @@ import './ProjectDetail.css'
 // 맵핑 예시 3D 뷰어 — three.js 가 무거워서 가까이 스크롤했을 때만 따로 불러옴
 const MappingStage = lazy(() => import('../components/MappingStage'))
 
-// 프로젝트 상세
-//  1) 제목 · 분류 · 부제
-//  2) 영상 (본문 전체 폭, 둥근 화면) — 영상이 없으면 대표 이미지
-//  3) 핵심 내용 한 단락 + 역할 · 결과물 · 도구
-//  4) 설치한다면 — 맵핑 예시 3D 뷰어 (projects.js 의 mapping 이 있을 때만)
-//  5) 작업 노트 — 읽기 좋은 폭의 글 + 엇갈린 스틸컷 3장
-//  6) 작업 흐름 — 노드 그래프 / 다음 프로젝트
+// 프로젝트 상세 — 건물의 방 하나, 도면 한 장
+//  1) 방의 단면투시도 + 제목   2) 영상 (화면 전체 폭)   3) 설치한다면 — 맵핑 예시 3D 뷰어
+//  4) 왼쪽: 핵심 내용 · 작업 노트 · 치수를 적은 스틸컷 3장 / 오른쪽: 따라오는 표제란(분류·연도·역할·결과물·도구·도면 번호)
+//  5) 작업 흐름 그래프   6) 다음 프로젝트
 //  [내용수정] src/data/projects.js / 제목들은 strings.js → project.* , projectSections.*
 //  [레이아웃조정] src/pages/ProjectDetail.css (.pd-*)
 
 const has = (v) => !!(v && (v.ko || v.en))   // {ko, en} 이 채워져 있는지 (빈 값이면 숨김)
 
-const Back = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-    <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
-
 export default function ProjectDetail() {
   const { slug } = useParams()
   const { lang } = useLanguage()
   const project = getProjectBySlug(slug)
+  const at = projects.indexOf(project)
+
+  // 상단바 단면도에 현재 위치 표시
+  useEffect(() => {
+    if (at < 0) return
+    document.documentElement.dataset.room = at
+    return () => { delete document.documentElement.dataset.room }
+  }, [at])
+
   if (!project) return <Navigate to="/projects" replace />
 
   const f = project.fields || {}
   const L = strings.project
+  const M = strings.projectMeta
   const S = strings.projectSections
   const next = project.nextProject ? getProjectBySlug(project.nextProject) : null
   const stills = (project.gallery || []).slice(0, 3)   // 앞에서 3장 (순서는 projects.js 의 gallery)
+  const mapLoading = <div className="pd-loading">{L.mappingLoading[lang]}</div>
 
-  const facts = [
-    has(project.role) && { k: L.role, v: project.role[lang] },
-    has(f.result) && { k: L.result, v: f.result[lang] },
-  ].filter(Boolean)
-  const textA = [has(f.statement) && { k: L.statement, v: f.statement }, has(f.concept) && { k: L.concept, v: f.concept }].filter(Boolean)
-  const textB = [has(f.process) && { k: L.process, v: f.process }].filter(Boolean)
-
-  const para = (x) => (
-    <div key={x.k.en} className="pd-para">
-      <h3 className="pd-para__k">{x.k[lang]}</h3>
-      <p>{x.v[lang]}</p>
-    </div>
-  )
+  const note = (k, body) => <section className="pd-note" key={k.en}><h2>{k[lang]}</h2>{body}</section>
+  const text = (k, field) => has(field) && note(k, <p>{field[lang]}</p>)
   const still = (i) => stills[i] && (
-    <figure className={`pd-still pd-still--${i + 1}`}>
-      <img src={asset(stills[i])} alt={`${project.title[lang]} — ${i + 1}`} loading="lazy" decoding="async" />
-    </figure>
+    <Dim as="figure" className={`pd-still pd-still--${i + 1}`}>
+      <img src={asset(stills[i])} alt={`${project.title[lang]}, ${i + 1}`} loading="lazy" decoding="async" />
+    </Dim>
   )
-  const mapLoading = <div className="pd-loading muted">{L.mappingLoading[lang]}</div>
+  const cell = (k, v) => v && <div><dt>{k[lang]}</dt><dd>{v}</dd></div>
 
   return (
     <article className="pd">
-      <div className="container">
-        <header className="pd-head">
-          <Link to="/projects" className="pill pd-back"><Back />{L.back[lang]}</Link>
-          <div className="chips">
-            <span className="chip">{project.categoryLabel[lang]}</span>
-            {project.year && <span className="chip">{project.year}</span>}
-          </div>
-          <h1 className="pd-title display">{project.title[lang]}</h1>
+      <header className="ground pd-open">
+        <RoomView key={project.slug} room={at} project={project} className="pd-open__room" />
+        <div className="pd-open__text">
+          <h1 className="pd-title">{project.title[lang]}</h1>
           <p className="pd-sub">{project.subtitle[lang]}</p>
-        </header>
+        </div>
+      </header>
 
-        <figure className="pd-media" style={{ viewTransitionName: `media-${project.slug}` }}>
-          {project.video
-            ? <ProjectVideo key={project.slug} {...project.video} />
-            : <img className="pd-cover" src={asset(project.cover)} alt={project.title[lang]} />}
-        </figure>
+      <figure className="pd-media">
+        {project.video
+          ? <ProjectVideo key={project.slug} {...project.video} />
+          : <img className="pd-cover" src={asset(project.cover)} alt={project.title[lang]} />}
+      </figure>
 
-        <section className="pd-intro">
+      {project.mapping && (
+        <WhenNear key={project.slug} placeholder={mapLoading}>
+          <Suspense fallback={mapLoading}>
+            <MappingStage project={project} lang={lang} title={S.mapping[lang]} />
+          </Suspense>
+        </WhenNear>
+      )}
+
+      <div className="pd-sheet">
+        <div className="pd-draw">
           {has(f.overview) && <p className="pd-lead">{f.overview[lang]}</p>}
-          <dl className="pd-facts">
-            {facts.map((x) => (
-              <div key={x.k.en}>
-                <dt>{x.k[lang]}</dt>
-                <dd>{x.v}</dd>
-              </div>
-            ))}
-            <div>
-              <dt>{L.tools[lang]}</dt>
-              <dd className="chips">{project.tools.map((t) => <span key={t} className="chip">{t}</span>)}</dd>
-            </div>
-          </dl>
-        </section>
-
-        {project.mapping && (
-          <section className="pd-s" aria-labelledby="pd-map">
-            <h2 id="pd-map" className="pd-s__title">{S.mapping[lang]}</h2>
-            <WhenNear key={project.slug} placeholder={mapLoading}>
-              <Suspense fallback={mapLoading}>
-                <MappingStage project={project} lang={lang} />
-              </Suspense>
-            </WhenNear>
-          </section>
-        )}
-
-        <section className="pd-s" aria-labelledby="pd-notes">
-          <h2 id="pd-notes" className="pd-s__title">{S.notes[lang]}</h2>
-          <div className="pd-notes">
-            {(stills[0] || textA.length > 0) && (
-              <div className="pd-pair">
-                <div className="pd-pair__text">{textA.map(para)}</div>
-                {still(0)}
-              </div>
-            )}
-            {still(1)}
-            {f.keyWork?.length > 0 && (
-              <div className="pd-para pd-key">
-                <h3 className="pd-para__k">{L.keyWork[lang]}</h3>
-                <ul className="pd-key__list">
-                  {f.keyWork.map((it, i) => <li key={i}>{it[lang]}</li>)}
-                </ul>
-              </div>
-            )}
-            {(stills[2] || textB.length > 0) && (
-              <div className="pd-pair pd-pair--rev">
-                {still(2)}
-                <div className="pd-pair__text">{textB.map(para)}</div>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {project.flow && (
-          <section className="pd-s" aria-labelledby="pd-flow">
-            <div className="pd-s__row">
-              <h2 id="pd-flow" className="pd-s__title">{S.process[lang]}</h2>
-              <p className="muted pd-s__note">{L.flow[lang]}</p>
-            </div>
-            <ProcessGraph key={project.slug} flow={project.flow} lang={lang} />
-          </section>
-        )}
-
-        {next && (
-          <nav className="pd-next" aria-label={L.nextProject[lang]}>
-            <Link to={`/projects/${next.slug}`} className="pd-next__card">
-              <img src={asset(next.cover)} alt="" loading="lazy" decoding="async" style={{ viewTransitionName: `media-${next.slug}` }} />
-              <span className="pd-next__k">{L.nextProject[lang]}</span>
-              <span className="pd-next__title display">{next.title[lang]}</span>
-              <span className="pd-next__sub">{next.subtitle[lang]}</span>
-            </Link>
-          </nav>
-        )}
+          {still(0)}
+          {text(L.statement, f.statement)}
+          {text(L.concept, f.concept)}
+          {still(1)}
+          {f.keyWork?.length > 0 && note(L.keyWork, <ul className="pd-key">{f.keyWork.map((it, i) => <li key={i}>{it[lang]}</li>)}</ul>)}
+          {text(L.process, f.process)}
+          {still(2)}
+        </div>
+        <dl className="pd-block">
+          {cell(M.titleLabel, <span className="pd-block__title">{project.title[lang]}</span>)}
+          {cell(M.categoryLabel, project.categoryLabel[lang])}
+          {cell(M.yearLabel, project.year)}
+          {cell(L.role, has(project.role) && project.role[lang])}
+          {cell(L.result, has(f.result) && f.result[lang])}
+          {cell(L.tools, project.tools.join(', '))}
+          {cell(M.sheetLabel, <span className="pd-block__no">{at + 1}/{projects.length}</span>)}
+        </dl>
       </div>
+
+      {project.flow && (
+        <section className="pd-flow">
+          <div className="pd-flow__head">
+            <h2>{S.process[lang]}</h2>
+            <p>{L.flow[lang]}</p>
+          </div>
+          <ProcessGraph key={project.slug} flow={project.flow} lang={lang} />
+        </section>
+      )}
+
+      {next && (
+        <nav className="ground pd-next" aria-label={L.nextProject[lang]}>
+          <Link to={`/projects/${next.slug}`} className="pd-next__link">
+            <span className="pd-next__text">
+              <span>{L.nextProject[lang]}</span>
+              <span className="pd-title">{next.title[lang]}</span>
+              <span className="pd-sub">{next.subtitle[lang]}</span>
+            </span>
+            <RoomView key={next.slug} room={projects.indexOf(next)} project={next} className="pd-next__room" />
+          </Link>
+        </nav>
+      )}
     </article>
   )
 }

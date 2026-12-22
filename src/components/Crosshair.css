@@ -1,0 +1,10 @@
+/* 십자선 — 반전(difference)이라 노랑·검정 어디서나 보임 */
+.xh { position: fixed; z-index: 90; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: difference; color: #fff; }
+.xh.is-on { opacity: 1; }
+.xh__v, .xh__h { position: absolute; left: 0; top: 0; background: currentColor; opacity: 0.55; }
+.xh__v { width: 1px; height: 100%; }
+.xh__h { height: 1px; width: 100%; }
+.xh__tag { position: absolute; left: 0; top: 0; padding: 14px 0 0 18px; font: 400 1.375rem/1 var(--font-display); white-space: nowrap; }
+.xh__tag::before { content: ''; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid currentColor; opacity: 0; }
+.xh.is-snap .xh__tag::before { opacity: 1; }
+.xh.is-snap .xh__v, .xh.is-snap .xh__h { opacity: 0.25; }

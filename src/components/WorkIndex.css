@@ -1,0 +1,14 @@
+/* 작업 목록 — 구조는 WorkIndex.jsx */
+.wi { padding-top: clamp(1rem, 5vw, 5rem); }
+.wi__sec { width: 100%; padding-inline: var(--gutter); height: auto; }
+.wi__sec .sec__room { cursor: pointer; }
+.wi__sec image { transition: opacity var(--t); }
+.has-on .sec__room:not(.is-on) image { opacity: 0.12; }
+.wi__list { padding: clamp(1.5rem, 3.5vw, 4rem) var(--gutter); }
+.wi__row { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 24fr) minmax(0, 22fr); gap: var(--space-3); align-items: baseline; padding-block: 0.9rem; line-height: 1.5; transition: opacity var(--t); }
+.wi__list li + li { border-top: 1px solid currentColor; }
+.has-on .wi__row:not(.is-on) { opacity: 0.45; }
+.wi__title { font-size: clamp(1.875rem, 4vw, 5rem); }
+.wi__sub { font-weight: 600; }
+.wi__meta { font-size: 0.9375rem; }
+@media (max-width: 800px) { .wi__row { grid-template-columns: 1fr; gap: 0.35rem; padding-block: 1.25rem; } }

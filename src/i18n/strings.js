@@ -11,9 +11,6 @@ export const strings = {
   // ── 이름 (상단바 좌측 로고 'PORTFOLIO / 이름') [내용수정] ─────────────
   profile: {
     name: '이재훈 (LEE JAEHOON)',
-    // 상단바 짧은 이름 / 홈 대형 이름(줄마다 한 단어 — 영문 소문자 권장)
-    short: { ko: '이재훈', en: 'Lee Jaehoon' },
-    display: ['lee', 'jaehoon'],
   },
 
   // 한/영 버튼 설명 (화면낭독기용)
@@ -32,8 +29,8 @@ export const strings = {
 
   // ── 상단바 라이트/다크 모드 버튼 [내용수정] ─────────────────────────
   theme: {
-    toLight: { ko: '라이트 모드로 전환', en: 'Switch to light mode' },
-    toDark: { ko: '다크 모드로 전환', en: 'Switch to dark mode' },
+    toLight: { ko: '불 켜기', en: 'Lights on' },
+    toDark: { ko: '불 끄기', en: 'Lights off' },
   },
 
   // ── 홈 상단 히어로 영역 [내용수정] ───────────────────────────────────
@@ -45,9 +42,13 @@ export const strings = {
       ko: '공간을 감각하고,\n시스템으로 구현한다.',
       en: 'Sensing space,\nimplemented as system.',
     },
-    // 히어로 하단 설명 문단 [내용수정]
-    // 글자 속 영상 고르기 안내 / 영상 출처 링크
-    footage: { ko: '글자 속 영상', en: 'Footage in the letters' },
+    // 첫 장면의 큰 글자
+    name: { ko: '설계자 이재훈', en: 'Lee Jaehoon, designer' },
+    // 두 번째 장면 — 설계자의 방
+    desk: { ko: '설계자의 방', en: 'The designer’s room' },
+    scale: { ko: '축척', en: 'Scale' },
+    // 첫 장면 안내
+    enter: { ko: '스크롤하면 설계자의 선이 방마다 이어집니다.', en: 'Scroll, and the designer’s line runs from room to room.' },
     open: { ko: '프로젝트 보기', en: 'Open project' },
     works: { ko: '작업 보기', en: 'See the work' },
     description: {
@@ -58,6 +59,8 @@ export const strings = {
 
   // ── 프로젝트 상세 헤더의 메타 라벨 [내용수정] (값은 projects.js 의 year / category) ──
   projectMeta: {
+    titleLabel: { ko: '작업', en: 'Work' },
+    sheetLabel: { ko: '도면 번호', en: 'Sheet' },
     yearLabel: { ko: '연도', en: 'Year' },
     categoryLabel: { ko: '분류', en: 'Category' },
   },
@@ -147,6 +150,7 @@ export const strings = {
   // ── 프로젝트 상세 페이지의 섹션 제목 [내용수정] ─────────────
   //    각 프로젝트 본문 내용은 여기가 아니라 src/data/projects.js 에서 입력합니다.
   project: {
+    overview: { ko: '핵심 내용', en: 'Overview' },
     keyWork: { ko: '주요 작업', en: 'Key Work' },
     statement: { ko: '작품 설명', en: 'Statement' },
     flow: { ko: '노드를 끌어 옮길 수 있습니다.', en: 'Drag the nodes to rearrange them.' },
@@ -157,8 +161,6 @@ export const strings = {
     tools: { ko: 'Tools', en: 'Tools' },
     // 상세 하단 "다음 프로젝트" 연결 블록
     nextProject: { ko: '다음 프로젝트', en: 'Next project' },
-    view: { ko: '프로젝트 보기', en: 'View project' },
-    back: { ko: '전체 작업', en: 'All work' },
     // 영상 칸 (src/components/ProjectVideo.jsx)
     video: {
       highlight: { ko: '하이라이트', en: 'Highlight' },
@@ -166,7 +168,7 @@ export const strings = {
       nowPlaying: { ko: '재생 중', en: 'Playing' },
       play: { ko: '재생', en: 'Play' },
       clip: { ko: '클립', en: 'Clip' },
-      empty: { ko: '영상 링크를 준비하고 있습니다.', en: 'The video link is on its way.' },
+      empty: { ko: '영상을 준비하고 있습니다.', en: 'The video is on its way.' },
     },
     mappingLoading: { ko: '맵핑 예시를 불러오는 중', en: 'Loading the mapping example' },
   },
@@ -239,18 +241,11 @@ export const strings = {
   // ── 프로젝트 상세 섹션 제목 [내용수정] ────────────────────
   projectSections: {
     mapping: { ko: '설치한다면', en: 'If it were installed' },
-    notes: { ko: '작업 노트', en: 'Notes' },
     process: { ko: '작업 흐름', en: 'Process' },
   },
 
   // ── 작업 목록 제목 ──
   works: {
     title: { ko: '작업', en: 'Work' },
-  },
-
-  // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
-  footer: {
-    // 작업 분류 한 줄 — 푸터와 작업 목록 제목 아래에 같이 쓰임
-    categories: { ko: '외주, 수상, 졸업전시, 오디오 리액티브 스터디, 업무 자동화', en: 'Client work, an award, a graduation show, an audio-reactive study and workflow automation' },
   },
 }

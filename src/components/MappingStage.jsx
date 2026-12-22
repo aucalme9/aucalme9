@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-//  프로젝트 상세 '맵핑 예시' — 왼쪽 설명(표면 전환·픽셀맵) + 오른쪽 3D 뷰어(화면 절반 이상)
+//  프로젝트 상세 '맵핑 예시' — 3D 뷰어(화면 전체 폭) + 아래 설명 · 픽셀맵
 //   · 3D 구조물/카메라  : src/components/mapping/mappingEngine.js
 //   · 씌우는 콘텐츠      : src/components/mapping/contentSource.js
 //   · 프로젝트별 값      : src/data/projects.js → mapping (media / modes)
@@ -10,7 +10,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { strings } from '../i18n/strings'
 import { useTheme } from '../theme/ThemeContext'
-import { createMappingEngine, hasWebGL } from './mapping/mappingEngine'
+import { createMappingEngine } from './mapping/mappingEngine'
+import { hasWebGL } from '../utils/webgl'
 import { createContentSource, PALETTE } from './mapping/contentSource'
 import { reduced } from '../utils/motion'
 import './MappingStage.css'
@@ -35,7 +36,7 @@ function PixelMap({ source, regions }) {
       (a, r) => ({ v0: Math.min(a.v0, r.v0), v1: Math.max(a.v1, r.v1) }),
       { v0: 1, v1: 0 },
     )
-    const font = `${10 * dpr}px "Bricolage Grotesque Variable", sans-serif`
+    const font = `${10 * dpr}px "Pretendard Variable", sans-serif`
     let widths = null   // 라벨 글자 폭 (글꼴 크기가 고정이라 한 번만 잼)
 
     let raf = 0
@@ -65,14 +66,14 @@ function PixelMap({ source, regions }) {
       ctx.fillRect(0, 0, W, H)
       try { ctx.drawImage(d, 0, 0, W, H) } catch { /* 아직 로딩 중 */ }
 
-      ctx.fillStyle = 'rgba(18,19,24,0.72)'
+      ctx.fillStyle = 'rgba(0,0,0,0.72)'
       if (regions.length) {
         ctx.fillRect(0, 0, W, (1 - used.v1) * H)
         ctx.fillRect(0, (1 - used.v0) * H, W, used.v0 * H)
       }
 
       // 구획선 + 라벨 (UV 의 v 는 아래가 0 → 캔버스 y 는 뒤집어서)
-      ctx.strokeStyle = PALETTE.purpleLight
+      ctx.strokeStyle = PALETTE.light
       ctx.lineWidth = Math.max(1, dpr)
       ctx.font = font
       ctx.textBaseline = 'top'
@@ -115,7 +116,7 @@ function PixelMap({ source, regions }) {
 
 const timeOf = (theme) => (theme === 'light' ? 'day' : 'night')
 
-export default function MappingStage({ project, lang }) {
+export default function MappingStage({ project, lang, title }) {
   const t = strings.mapping
   const cfg = project.mapping || {}
   const modes = (cfg.modes || DEFAULT_MODES).filter((m) => ALL_MODES.includes(m))
@@ -176,38 +177,13 @@ export default function MappingStage({ project, lang }) {
 
   return (
     <section className="mapx" aria-label={t.label[lang]}>
-      {/* ── 왼쪽: 제목 / 설명 / 표면 전환 / 표면 정보 / 픽셀맵 ── */}
-      <div className="mapx__text">
-        <p className="mapx__intro">{t.intro[lang]}</p>
-
-        <div className="mapx__info">
-          <p className="mapx__name">{info.name[lang]}</p>
-          <p className="mapx__desc">{info.desc[lang]}</p>
-          <ul className="mapx__facts">
-            {info.facts.map((f) => (
-              <li key={f.k.en}><span>{f.k[lang]}</span><span>{f.v}</span></li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mapx__map">
-          {webgl && source ? (
-            <PixelMap source={source} regions={regions} />
-          ) : (
-            <div className="mapping-card__pixelmap mapping-card__pixelmap--empty" />
-          )}
-          <p className="mapx__map-cap">{t.pixelMap[lang]}</p>
-        </div>
-      </div>
-
-      {/* ── 오른쪽: 3D 뷰어 ── */}
-      <figure className="mapx__fig">
+      <figure>
         <div className="mapping__stage">
           <div className="mapping__viewport" ref={viewportRef}>
             {!webgl && <div className="mapping__fallback">{t.noWebgl[lang]}</div>}
           </div>
 
-          {/* 좌상단 — 현재 표면 라벨 + 바로 아래 표면 전환 버튼 */}
+          {/* 좌상단 — 표면 전환 버튼 */}
           <div className="mapping__corner">
             {modes.length > 1 && (
               <div className="mapping__modes" role="tablist" aria-label={t.surfaces[lang]}>
@@ -230,15 +206,14 @@ export default function MappingStage({ project, lang }) {
             <div className="mapping__zoom">
               <button className="mapping__btn" onClick={() => engineRef.current?.zoom(0.8)} aria-label={t.zoomIn[lang]}>+</button>
               <button className="mapping__btn" onClick={() => engineRef.current?.zoom(1.25)} aria-label={t.zoomOut[lang]}>−</button>
-              <button className="mapping__btn mapping__btn--reset" onClick={() => engineRef.current?.resetView()} aria-label={t.reset[lang]}>⟲</button>
+              <button className="mapping__btn mapping__btn--reset" onClick={() => engineRef.current?.resetView()} aria-label={t.reset[lang]}>↺</button>
               <button
                 className={`mapping__btn mapping__btn--time is-${time}`}
                 onClick={toggleTime}
                 aria-label={time === 'night' ? t.toDay[lang] : t.toNight[lang]}
                 aria-pressed={time === 'day'}
               >
-                <span aria-hidden="true">{time === 'night' ? '☾' : '☀'}</span>
-                <span>{t[time][lang]}</span>
+                {t[time === 'night' ? 'day' : 'night'][lang]}
               </button>
             </div>
           )}
@@ -249,6 +224,21 @@ export default function MappingStage({ project, lang }) {
           </div>
         </div>
       </figure>
+      <div className="mapx__text">
+        <h2 className="mapx__title">{title}</h2>
+          <div>
+            <p>{t.intro[lang]}</p>
+            <h3 className="mapx__name">{info.name[lang]}</h3>
+            <p>{info.desc[lang]}</p>
+            <dl className="mapx__facts">
+              {info.facts.map((f) => <div key={f.k.en}><dt>{f.k[lang]}</dt><dd>{f.v}</dd></div>)}
+            </dl>
+          </div>
+          <div>
+            {webgl && source ? <PixelMap source={source} regions={regions} /> : <div className="mapping-card__pixelmap" />}
+            <p className="mapx__cap">{t.pixelMap[lang]}</p>
+          </div>
+      </div>
     </section>
   )
 }

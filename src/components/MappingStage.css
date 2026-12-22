@@ -1,153 +1,38 @@
-/* 맵핑 예시 — 구조는 MappingStage.jsx
-   위: 3D 뷰어 (본문 전체 폭) / 아래: 소개 · 표면 정보 · 픽셀맵 세 칸 */
-
-.mapx {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-}
-.mapx__fig { order: -1; margin: 0; }
-
-/* ── 아래 세 칸 ── */
-.mapx__text {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
-  gap: var(--space-4);
-  align-items: start;
-}
-.mapx__intro { color: var(--c-ink-2); line-height: 1.75; }
-.mapx__name { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin-bottom: 6px; }
-.mapx__desc { color: var(--c-ink-2); font-size: 0.9375rem; line-height: 1.7; }
-.mapx__facts { margin-top: var(--space-2); display: flex; flex-wrap: wrap; gap: 6px; }
-.mapx__facts li {
-  display: inline-flex;
-  gap: 6px;
-  padding: 0.3em 0.8em;
-  border-radius: var(--r-pill);
-  background: var(--c-sunk);
-  font-size: 0.8125rem;
-}
-.mapx__facts li span:first-child { color: var(--c-ink-2); }
-.mapx__facts li span:last-child { font-weight: 600; }
-
-.mapping-card__pixelmap {
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  border-radius: 14px;
-  background: #121318;
-}
-.mapping-card__pixelmap--empty { background: var(--c-sunk); }
-.mapx__map-cap { margin-top: 8px; font-size: var(--fs-small); color: var(--c-ink-2); }
-
-/* ── 3D 뷰어 ── */
-.mapping__stage {
-  position: relative;
-  height: var(--mapping-h);
-  overflow: hidden;
-  border-radius: var(--r-media);
-  background: var(--c-sunk);
-}
+/* 맵핑 예시 — 구조는 MappingStage.jsx. 위: 3D 뷰어(화면 전체 폭) / 아래: 설명 · 픽셀맵 */
+.mapping__stage { position: relative; height: var(--mapping-h); overflow: hidden; background: var(--c-bg); }
 .mapping__viewport { position: absolute; inset: 0; cursor: grab; }
 .mapping__viewport:active { cursor: grabbing; }
-.mapping__viewport canvas { display: block; }
-.mapping__fallback {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  text-align: center;
-  color: var(--c-ink-2);
-}
+.mapping__fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-4); text-align: center; }
 
-/* 유리 조작부 — 표면 전환 · 확대 · 낮/밤 */
-.mapping__modes,
-.mapping__btn,
-.mapping__hint {
-  background: var(--c-glass);
-  backdrop-filter: blur(14px) saturate(1.6);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6);
-  box-shadow: inset 0 1px 0 var(--c-glass-edge), inset 0 0 0 1px var(--c-line), var(--c-shadow);
-}
-.mapping__corner {
-  position: absolute;
-  z-index: 1;
-  top: 14px;
-  left: 14px;
-}
-.mapping__modes { display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); }
-.mapping__mode {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: var(--r-pill);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  color: var(--c-ink-2);
-  transition: color var(--t), background var(--t);
-}
-.mapping__mode:hover { color: var(--c-ink); }
-.mapping__mode[aria-selected='true'] { background: var(--c-beam); color: var(--c-beam-ink); }
+.mapping__corner { position: absolute; z-index: 1; top: 0; left: 0; }
+.mapping__modes { display: flex; }
+.mapping__mode { min-height: 64px; padding: 0 clamp(1rem, 2vw, 2rem); background: var(--c-bg); border: 2px solid var(--c-ink); border-top: 0; font-family: var(--font-display); font-size: clamp(1.0625rem, 0.8rem + 1vw, 1.75rem); white-space: nowrap; }
+.mapping__mode + .mapping__mode { border-left: 0; }
+.mapping__mode:first-child { border-left: 0; }
+.mapping__mode:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.mapping__mode[aria-selected='true'] { background: var(--c-ink); color: var(--c-bg); }
 
-.mapping__zoom {
-  position: absolute;
-  z-index: 1;
-  right: 14px;
-  top: 50%;
-  translate: 0 -50%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.mapping__btn {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  font-size: 1.125rem;
-  color: var(--c-ink);
-  transition: transform var(--t);
-}
-.mapping__btn:hover { transform: scale(1.06); }
-.mapping__btn--time {
-  height: 58px;
-  border-radius: var(--r-pill);
-  gap: 0;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1;
-  align-content: center;
-}
-.mapping__btn--time span:first-child { font-size: 1rem; color: var(--c-beam); margin-bottom: 3px; }
+.mapping__zoom { position: absolute; z-index: 1; right: 0; bottom: 0; display: flex; border: 2px solid var(--c-ink); border-width: 2px 0 0 2px; }
+.mapping__btn { min-width: 56px; height: 54px; padding: 0 16px; background: var(--c-bg); font-weight: 600; font-size: 1.25rem; line-height: 1; }
+.mapping__btn:hover { background: var(--c-ink); color: var(--c-bg); }
+.mapping__btn--time { font-size: 1rem; }
+.mapping__mode:focus-visible, .mapping__btn:focus-visible { outline-offset: -8px; }
 
-.mapping__hint {
-  position: absolute;
-  z-index: 1;
-  left: 14px;
-  bottom: 14px;
-  display: flex;
-  gap: 12px;
-  padding: 7px 14px;
-  border-radius: var(--r-pill);
-  font-size: 0.8125rem;
-  color: var(--c-ink-2);
-  pointer-events: none;
-}
-.mapping__hint-src { color: var(--c-ink); font-weight: 600; }
+.mapping__hint { position: absolute; z-index: 1; left: var(--gutter); bottom: 14px; display: flex; gap: 1.25rem; font-weight: 600; pointer-events: none; }
 
-@media (max-width: 900px) {
-  .mapx__text { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-  .mapx__intro { grid-column: 1 / -1; }
-}
+.mapx__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.3fr); gap: var(--space-4); padding: var(--space-4) var(--gutter); border-block: 2px solid var(--c-ink); }
+.mapx__title { font-size: var(--fs-h2); }
+.mapx__name { margin: 1.5rem 0 0.4rem; font-size: 1.5rem; }
+.mapx__facts { margin-top: 1rem; }
+.mapx__facts div { display: flex; gap: 1em; }
+.mapx__facts dt { min-width: 7em; }
+.mapx__facts dd { font-weight: 700; }
+.mapping-card__pixelmap { width: 100%; aspect-ratio: 2 / 1; background: #000; }
+.mapx__cap { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; }
+
+@media (max-width: 1000px) { .mapx__text { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
-  .mapx__text { grid-template-columns: 1fr; }
-  .mapping__stage { border-radius: var(--r-panel); }
-  .mapping__corner { top: 10px; left: 10px; }
-  .mapping__mode { height: 32px; padding: 0 11px; font-size: 0.8125rem; }
-  .mapping__zoom { right: 10px; }
-  .mapping__btn { width: 38px; height: 38px; }
+  .mapping__mode { min-height: 52px; }
+  .mapping__btn { min-width: 48px; height: 48px; }
   .mapping__hint { display: none; }
 }

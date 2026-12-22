@@ -6,20 +6,20 @@
 //     - 이미지: .jpg / .png / .webp
 //     - 비워두면('') 아래 '제너레이티브 테스트 패턴'이 자동으로 재생됩니다.
 //     ※ 유튜브 링크는 브라우저 보안 정책상 3D 표면에 씌울 수 없습니다 → 파일로 넣어주세요.
-//  [색상변경] 테스트 패턴 색은 아래 PALETTE (사이트 tokens.css 의 보라 톤과 맞춤)
+//  [색상변경] 테스트 패턴 색은 아래 PALETTE (무채색 — 색은 작업 영상에서만)
 // ═══════════════════════════════════════════════════════════════════════════
 import * as THREE from 'three'
 import { asset } from '../../utils/asset'
 import { pad2 } from '../../utils/format'
 
 export const PALETTE = {
-  bg: '#121318',
-  line: '#29292f',
-  purple: '#2f49ff',
-  purpleLight: '#7b8cff',
-  purpleDeep: '#14208f',
-  text: '#ededf0',
-  dim: '#6c6c74',
+  bg: '#000000',
+  line: '#2a2a2a',
+  line2: '#ffffff',
+  light: '#ffffff',
+  deep: '#3a3a3a',
+  text: '#ffffff',
+  dim: '#a9a9a9',
 }
 
 // 테스트 패턴 캔버스 크기 (2:1 = 돔 equirect 기준 비율)
@@ -45,15 +45,15 @@ function drawPattern(ctx, t, label) {
 
   // 세로 스캔 바 (좌→우로 이동)
   const barX = ((t * 120) % (W + 160)) - 160
-  ctx.fillStyle = PALETTE.purpleDeep
+  ctx.fillStyle = PALETTE.deep
   ctx.fillRect(barX, 0, 120, H)
-  ctx.fillStyle = PALETTE.purple
+  ctx.fillStyle = PALETTE.line2
   ctx.fillRect(barX + 120, 0, 4, H)
 
   // 흐르는 파형 다발
   for (let i = 0; i < 14; i++) {
     const k = i / 13
-    ctx.strokeStyle = i % 4 === 0 ? PALETTE.purpleLight : PALETTE.purple
+    ctx.strokeStyle = i % 4 === 0 ? PALETTE.light : PALETTE.line2
     ctx.globalAlpha = 0.35 + 0.65 * (1 - Math.abs(k - 0.5) * 2)
     ctx.lineWidth = i % 4 === 0 ? 2 : 1
     ctx.beginPath()
@@ -81,18 +81,18 @@ function drawPattern(ctx, t, label) {
   //  가로로 4번 반복해 어느 표면에서 봐도 정렬 확인이 되도록
   for (let i = 0; i < 4; i++) {
     const x = (W / 4) * i + 24
-    ctx.font = '500 40px "Space Grotesk", sans-serif'
+    ctx.font = '500 40px "Gasoek One", sans-serif'
     ctx.textBaseline = 'top'
     ctx.fillStyle = PALETTE.text
     ctx.fillText(label, x, H / 2 - 58)
-    ctx.font = '400 13px "IBM Plex Mono", monospace'
+    ctx.font = '400 13px "Pretendard Variable", sans-serif'
     ctx.fillStyle = PALETTE.dim
     ctx.fillText(`CH.${pad2(i + 1)} / TEST SIGNAL`, x, H / 2 - 10)
   }
 
   // 하단 타임코드
-  ctx.font = '400 14px "IBM Plex Mono", monospace'
-  ctx.fillStyle = PALETTE.purpleLight
+  ctx.font = '400 14px "Pretendard Variable", sans-serif'
+  ctx.fillStyle = PALETTE.light
   const sec = Math.floor(t) % 60
   const fr = Math.floor((t % 1) * 30)
   ctx.fillText(`TC 00:00:${pad2(sec)}:${pad2(fr)}`, 24, H / 2 + 52)

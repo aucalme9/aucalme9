@@ -1,116 +1,22 @@
-/* 떠 있는 유리(liquid glass) 알약 — 구조는 Header.jsx */
+/* 상단바 — 구조는 Header.jsx */
+.hd { position: sticky; z-index: 50; top: 0; display: flex; align-items: center; gap: clamp(14px, 3vw, 44px); height: var(--hd-h); padding-inline: var(--gutter); background: var(--c-bg); }
+.is-home .hd { position: fixed; inset: 0 0 auto; }
+.hd__logo { display: flex; align-items: center; min-height: 44px; }
+.hd__logo .sec { height: 26px; width: auto; }
+.hd__nav { display: flex; gap: clamp(12px, 2vw, 32px); margin-left: auto; }
+.hd__tools { display: flex; gap: clamp(12px, 2vw, 32px); }
+.hd__link { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+.hd__link::after { content: ''; position: absolute; inset: auto 0 9px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--t); }
+.hd__link:hover::after, .hd__link.active::after { transform: none; }
 
-.hd {
-  position: fixed;
-  z-index: 50;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 10px var(--gutter);
-  border-bottom: 1px solid var(--c-line);
-  border-radius: var(--r-pill);
-  background: var(--c-glass);
-  backdrop-filter: blur(18px) saturate(1.8);
-  -webkit-backdrop-filter: blur(18px) saturate(1.8);
-  view-transition-name: site-header;
-}
+/* 현재 위치 */
+[data-room='desk'] .hd [data-r='desk'] .sec__void,
+[data-room='0'] .hd [data-r='0'] .sec__void,
+[data-room='1'] .hd [data-r='1'] .sec__void,
+[data-room='2'] .hd [data-r='2'] .sec__void,
+[data-room='3'] .hd [data-r='3'] .sec__void { fill: var(--c-line); }
 
-.hd__name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px 0 10px;
-  border-radius: var(--r-pill);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-/* 작은 빛 점 — 프로젝터 렌즈 */
-.hd__mark {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--c-beam);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-beam) 22%, transparent);
-}
-
-.hd__nav { display: flex; gap: 2px; }
-.hd__link {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  display: flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: var(--r-pill);
-  font-size: 0.75rem;
-  color: var(--c-ink-2);
-  transition: color var(--t), background var(--t);
-}
-.hd__link:hover { color: var(--c-ink); background: color-mix(in srgb, var(--c-ink) 6%, transparent); }
-.hd__link.active { color: var(--c-beam); background: none; }
-.hd__link.active::before { content: '● '; }
-
-.hd__tools {
-  display: flex;
-  gap: 2px;
-  padding-left: 6px;
-  margin-left: 2px;
-  border-left: 1px solid var(--c-line);
-}
-.hd__tool {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.8125rem;
-  color: var(--c-ink-2);
-  transition: color var(--t), background var(--t);
-}
-.hd__tool:hover { color: var(--c-ink); background: color-mix(in srgb, var(--c-ink) 6%, transparent); }
-
-.skip-link {
-  position: fixed;
-  z-index: 60;
-  top: 14px;
-  left: 14px;
-  translate: 0 -200%;
-}
-.skip-link:focus-visible { translate: 0 0; }
-
-/* 태블릿 — 이름 줄이고 */
-@media (max-width: 900px) {
-  .hd__name-text { display: none; }
-  .hd__name { padding: 0 10px; }
-}
-
-/* 모바일 — 화면 아래쪽으로 */
 @media (max-width: 640px) {
-  .hd {
-    top: auto;
-    bottom: 0;
-    padding-bottom: max(5px, env(safe-area-inset-bottom));
-    border-bottom: 0;
-    border-top: 1px solid var(--c-line);
-    justify-content: center;
-    gap: 2px;
-    padding: 5px;
-  }
-  .hd__name { display: none; }
-  .hd__link { padding: 0 11px; font-size: 0.875rem; }
-  .hd__tools { padding-left: 4px; }
-  .hd__tool { width: 38px; }
-}
-@media (max-width: 380px) {
-  .hd__link { padding: 0 8px; font-size: 0.8125rem; }
+  .hd__logo .sec { height: 19px; }
+  .hd__link { font-size: 0.9375rem; }
 }

@@ -1,25 +1,31 @@
-import { useLanguage } from '../i18n/LanguageContext'
+import { useEffect, useState } from 'react'
+import SectionWalk from '../components/section/SectionWalk'
+import WorkIndex from '../components/WorkIndex'
+import { hasWebGL } from '../utils/webgl'
+import { reduced } from '../utils/motion'
 import { strings } from '../i18n/strings'
-import { projects } from '../data/projects'
-import Hero from '../components/Hero'
-import WorkStack from '../components/WorkStack'
-import './Pages.css'
+import { useLanguage } from '../i18n/LanguageContext'
 
-// 홈 — 이름 속 영상(Hero) + 바로 이어지는 작업 카드
+// 홈 — 단면도 속을 지나가는 3D. 3D 를 쓸 수 없거나 '동작 줄이기' 설정이면 단면도 그림과 목록으로 대신함
 export default function Home() {
   const { lang } = useLanguage()
+  const [walk, setWalk] = useState(() => !reduced && hasWebGL())
+  useEffect(() => {
+    document.documentElement.classList.toggle('is-home', walk)
+    return () => document.documentElement.classList.remove('is-home')
+  }, [walk])
+
+  if (walk) return <SectionWalk onFail={() => setWalk(false)} />
+  const h = strings.hero
   return (
     <>
-      <Hero />
-      <section className="pg-section" aria-labelledby="home-work">
-        <div className="container">
-          <header className="pg-head">
-            <h2 id="home-work" className="pg-head__title display">{strings.works.title[lang]}</h2>
-            <p className="pg-head__note muted">{strings.footer.categories[lang]}</p>
-          </header>
-          <WorkStack projects={projects} headingLevel={3} />
-        </div>
-      </section>
+      <div className="still-home">
+        <h1 className="still-home__name">{h.name[lang]}</h1>
+        <p className="still-home__line">{h.title[lang]}</p>
+        <p>{h.role[lang]}</p>
+        <p>{h.description[lang]}</p>
+      </div>
+      <WorkIndex />
     </>
   )
 }

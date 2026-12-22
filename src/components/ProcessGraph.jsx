@@ -9,13 +9,12 @@
 //  [레이아웃조정] src/components/ProcessGraph.css (.pg-*) — 노드 크기는 아래 NODE
 // ═══════════════════════════════════════════════════════════════════════════
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { pad2 } from '../utils/format'
 import './ProcessGraph.css'
 
-const NODE = { w: 172, h: 74 }   // 노드 박스 크기(px) — CSS .pg-node 와 같게
-const ROW_H = 112                // 행 간격(px)
-const PAD = 28                   // 가장자리 여백(px)
-const MIN_W = 1040               // 이보다 좁으면 가로 스크롤 (5칸 기준 노드 간격이 노드 폭보다 넓게)
+const NODE = { w: 190, h: 96 }   // 노드 박스 크기(px) — CSS .pg-node 와 같게
+const ROW_H = 132                // 행 간격(px)
+const PAD = 36                   // 가장자리 여백(px)
+const MIN_W = 1180               // 이보다 좁으면 가로 스크롤 (5칸 기준 노드 간격이 노드 폭보다 넓게)
 
 // 격자 위치(col, row) → 실제 좌표
 function layout(nodes, width) {
@@ -109,7 +108,7 @@ export default function ProcessGraph({ flow, lang }) {
             ))}
           </svg>
 
-          {flow.nodes.map((n, i) => pos[n.id] && (
+          {flow.nodes.map((n) => pos[n.id] && (
             <div
               key={n.id}
               className={`pg-node pg-node--${n.type || 'process'}${hover === n.id ? ' is-on' : ''}`}
@@ -118,13 +117,8 @@ export default function ProcessGraph({ flow, lang }) {
               onPointerEnter={() => setHover(n.id)}
               onPointerLeave={() => setHover(null)}
             >
-              <div className="pg-node__head">
-                <span>{n.label}</span>
-                <span className="pg-node__n">{pad2(i + 1)}</span>
-              </div>
+              <p className="pg-node__head">{n.label}</p>
               <p className="pg-node__sub">{n.sub[lang]}</p>
-              <span className="pg-node__port pg-node__port--in" />
-              <span className="pg-node__port pg-node__port--out" />
             </div>
           ))}
         </div>
