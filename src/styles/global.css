@@ -14,7 +14,6 @@ body {
   word-break: keep-all;
   overflow-wrap: break-word;
   overflow-x: clip;
-  transition: background-color 600ms var(--ease), color 600ms var(--ease);
 }
 
 p, li, dd { text-wrap: pretty; }
@@ -27,88 +26,38 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 strong { font-weight: 800; }
 [hidden] { display: none !important; }
 
-::selection { background: var(--c-ink); color: var(--c-bg); }
-:focus-visible { outline: 4px solid var(--c-ink); outline-offset: 4px; }
+::selection { background: var(--c-line); color: #fff; }
+:focus-visible { outline: 3px solid var(--c-line); outline-offset: 4px; }
 main:focus { outline: none; }
 
-/* 큰 글자 — 벽처럼 꽉 찬 '가속 원'. 굵기는 하나뿐 */
-.display, h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
+/* 큰 글자 — 굵기가 하나뿐인 '오빗'. 플로터 펜으로 그은 도면 글자처럼 획 두께가 일정함 */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.05em; word-spacing: -0.25em; line-height: 1.12; }
 
-.link { text-decoration: underline; text-decoration-thickness: 0.12em; text-underline-offset: 0.22em; }
-.link:hover { text-decoration-thickness: 0.28em; }
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; font-weight: 600; }
+.link:hover { text-decoration-thickness: 3px; }
 
-.plan { display: block; overflow: visible; }
-.plan__room { fill: var(--c-ink); transition: opacity 300ms var(--ease), fill 600ms var(--ease); }
+/* 잘린 땅 — 단면도에서 먹으로 채우는 자리. 큰 글은 모두 여기에 적힘 */
+.ground { background: var(--c-ink); color: var(--c-bg); }
+.ground ::selection { color: #fff; }
 
-/* 획 모양으로 오린 화면 (RoomShape) */
-/* 영상은 어두운 벽에 투사된 빛처럼 더해져서, 까만 장면에서도 획이 보임 */
-.room { aspect-ratio: var(--rw) / var(--rh); background: var(--c-ink); isolation: isolate; }
-.room:has(video) { background: #2e2e2e; }
-.room video { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; }
+/* 단면도 SVG (Section.jsx) */
+.sec { display: block; }
+.sec__cut, .sec__person { fill: var(--c-ink); }
+.sec__void { fill: var(--c-bg); }
+.sec__line { fill: none; stroke: var(--c-ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.sec__wire { fill: none; stroke: var(--c-line); stroke-width: 0.13; }
 
-.page { padding: var(--space-2) var(--gutter) var(--space-6); }
-.page__note { margin-top: var(--space-4); max-width: 44rem; color: var(--c-ink-2); }
+.still-home { display: grid; gap: 0.5rem; padding: var(--space-4) var(--gutter) 0; }
+.still-home__name { font-size: var(--fs-h1); }
+.still-home__line { font-size: var(--fs-lead); font-weight: 600; line-height: 1.35; white-space: pre-line; }
 
-/* ── 벽을 사이에 둔 두 단 ─────────────────────────────────────────
-   --ax: 벽의 위치(%). 상세 페이지는 작업마다 건물 안 자리만큼 벽이 옮겨 다님
-   .axis--flip 이면 본문이 벽 왼쪽 */
-.axis {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--ax) minmax(0, 1fr);
-  padding-block: clamp(2rem, 4vw, 4.5rem);
-}
-.axis::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  left: var(--ax);
-  width: var(--wall);
-  background: var(--c-ink);
-}
-.axis__k { grid-column: 1; padding: 0 var(--space-3) 0 var(--gutter); font-size: var(--fs-h2); line-height: 1.02; }
-.axis__v { grid-column: 2; padding: 0 var(--gutter) 0 calc(var(--wall) + clamp(1.25rem, 2.6vw, 3.5rem)); }
-.axis__v > p { max-width: 42em; }
-.axis--flip .axis__k { grid-column: 2; grid-row: 1; padding: 0 var(--gutter) 0 calc(var(--wall) + clamp(1.25rem, 1.8vw, 2.25rem)); }
-.axis--flip .axis__v { grid-column: 1; grid-row: 1; padding: 0 clamp(1.25rem, 2.6vw, 3.5rem) 0 var(--gutter); }
-
-@media (max-width: 900px) {
-  /* 좁은 화면: 벽은 왼쪽(뒤집힌 페이지는 오른쪽) 가장자리에 붙고 글은 한 단 */
-  .axis, .axis--flip { display: block; padding-inline: calc(var(--gutter) + var(--wall) + 1rem) var(--gutter); }
-  .axis::before { left: var(--gutter); }
-  .axis--flip { padding-inline: var(--gutter) calc(var(--gutter) + var(--wall) + 1rem); }
-  .axis--flip::before { left: auto; right: var(--gutter); }
-  .axis .axis__k { padding: 0; margin-bottom: 1rem; }
-  .axis .axis__v { padding: 0; }
-}
-
-/* 동작 줄이기 · 3D 불가일 때의 홈 */
-.still-home { display: grid; gap: 0.75rem; margin-top: var(--space-6); }
-.still-home__line { font-size: var(--fs-h2); white-space: pre-line; }
-
-.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 0.7em 1em; background: var(--c-ink); color: var(--c-bg); transform: translateY(-200%); }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 0.7em 1em; background: var(--c-line); color: #fff; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
-.visually-hidden {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* 페이지 전환 (View Transitions) — 획이 다음 페이지의 획으로 이어짐 */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
-::view-transition-group(*) { animation-duration: 620ms; animation-timing-function: var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

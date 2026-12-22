@@ -1,0 +1,14 @@
+/* 치수선 — 양 끝의 사선과 보조선은 건축 도면의 표기 */
+.dim { position: relative; }
+.dim__line { position: relative; display: block; height: 34px; }
+.dim__line::before { content: ''; position: absolute; left: 0; right: 0; top: 22px; height: 1px; background: currentColor; }
+.dim__line::after {
+  content: '';
+  position: absolute;
+  inset: 12px 0 0;
+  border-inline: 1px solid currentColor;
+  background:
+    linear-gradient(135deg, transparent 46%, currentColor 46% 54%, transparent 54%) -9px 1px / 18px 18px no-repeat,
+    linear-gradient(135deg, transparent 46%, currentColor 46% 54%, transparent 54%) right -9px top 1px / 18px 18px no-repeat;
+}
+.dim__line b { position: absolute; z-index: 1; left: 50%; top: -1px; transform: translateX(-50%); font-weight: 600; font-size: 0.875rem; line-height: 20px; font-variant-numeric: tabular-nums; }

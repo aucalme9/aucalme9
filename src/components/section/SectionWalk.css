@@ -1,0 +1,37 @@
+/* 홈 단면도 — 구조는 SectionWalk.jsx */
+.sw { height: calc(100svh * (1 + var(--n) * 1.25)); --gh: clamp(200px, 27svh, 320px); }
+.sw__frame { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.sw__view { position: absolute; inset: var(--hd-h) 0 calc(var(--gh) - 1px); opacity: 0; transition: opacity 500ms linear; }
+.sw__view.is-on { opacity: 1; }
+.sw__view.is-over { cursor: pointer; }
+.sw__view canvas { width: 100%; height: 100%; }
+.sw__ground { position: absolute; inset: auto 0 0; height: var(--gh); }
+
+.sw__cap {
+  position: absolute;
+  inset: 0 var(--gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 160ms linear, visibility 0s 160ms;
+}
+.sw__cap.is-on { visibility: visible; opacity: 1; transition: opacity 320ms linear 120ms; }
+.sw__title { font-family: var(--font-display); font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.05em; word-spacing: -0.25em; }
+.sw__side { display: grid; gap: 0.45rem; justify-items: start; line-height: 1.5; }
+.sw__line { font-size: clamp(1.125rem, 0.8rem + 0.95vw, 1.75rem); font-weight: 600; line-height: 1.35; white-space: pre-line; }
+.sw__line--s { white-space: normal; }
+.sw__links { grid-column: 1 / -1; display: flex; gap: 0.7em; font-size: clamp(2.5rem, 6.3vw, 8rem); }
+.sw__links .sw__title { font-size: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.sw__links .sw__title:hover { text-decoration-thickness: 8px; }
+.sw__scale { position: absolute; right: var(--gutter); bottom: 12px; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.sw__scale b { font-weight: 700; }
+
+@media (max-width: 800px) {
+  .sw { --gh: clamp(230px, 34svh, 300px); }
+  .sw__cap { grid-template-columns: 1fr; gap: 0.8rem; align-content: center; padding-bottom: 20px; }
+  .sw__title { font-size: clamp(2.25rem, 10.5vw, 4.5rem); }
+  .sw__line { font-size: 1.125rem; }
+}

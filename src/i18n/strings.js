@@ -42,8 +42,13 @@ export const strings = {
       ko: '공간을 감각하고,\n시스템으로 구현한다.',
       en: 'Sensing space,\nimplemented as system.',
     },
+    // 첫 장면의 큰 글자
+    name: { ko: '설계자 이재훈', en: 'Lee Jaehoon, designer' },
+    // 두 번째 장면 — 설계자의 방
+    desk: { ko: '설계자의 방', en: 'The designer’s room' },
+    scale: { ko: '축척', en: 'Scale' },
     // 첫 장면 안내
-    enter: { ko: '스크롤하면 이름 안으로 들어갑니다.', en: 'Scroll to walk into the name.' },
+    enter: { ko: '스크롤하면 설계자의 선이 방마다 이어집니다.', en: 'Scroll, and the designer’s line runs from room to room.' },
     open: { ko: '프로젝트 보기', en: 'Open project' },
     works: { ko: '작업 보기', en: 'See the work' },
     description: {
@@ -54,6 +59,8 @@ export const strings = {
 
   // ── 프로젝트 상세 헤더의 메타 라벨 [내용수정] (값은 projects.js 의 year / category) ──
   projectMeta: {
+    titleLabel: { ko: '작업', en: 'Work' },
+    sheetLabel: { ko: '도면 번호', en: 'Sheet' },
     yearLabel: { ko: '연도', en: 'Year' },
     categoryLabel: { ko: '분류', en: 'Category' },
   },
@@ -240,11 +247,5 @@ export const strings = {
   // ── 작업 목록 제목 ──
   works: {
     title: { ko: '작업', en: 'Work' },
-  },
-
-  // ── 페이지 하단 푸터 문구 [내용수정] (연도는 자동 계산) ──────────────
-  footer: {
-    // 작업 분류 한 줄 — 푸터와 작업 목록 제목 아래에 같이 쓰임
-    categories: { ko: '외주, 수상, 졸업전시, 오디오 리액티브 스터디, 업무 자동화', en: 'Client work, an award, a graduation show, an audio-reactive study and workflow automation' },
   },
 }

@@ -3,11 +3,11 @@
 .pg__field { position: relative; user-select: none; }
 
 .pg__lines { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.pg__wire { fill: none; stroke: var(--c-ink); stroke-width: 6; transition: opacity 200ms linear; }
+.pg__wire { fill: none; stroke: var(--c-ink); stroke-width: 1.5; transition: opacity 200ms linear; }
 .pg__signal {
   fill: none;
-  stroke: var(--c-bg);
-  stroke-width: 3;
+  stroke: var(--c-line);
+  stroke-width: 4;
   stroke-dasharray: 10 46;
   animation: pg-flow 2s linear infinite;
 }
@@ -27,14 +27,13 @@
   gap: 5px;
   padding: 0 14px;
   background: var(--c-bg);
-  border: 6px solid var(--c-ink);
+  border: 1.5px solid var(--c-ink);
   cursor: grab;
   touch-action: pan-x;
 }
 .pg-node:active { cursor: grabbing; }
-.pg-node--source { border-width: 2px; }
 .pg-node--output, .pg-node.is-on { background: var(--c-ink); color: var(--c-bg); }
-.pg-node__head { font-family: var(--font-display); font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
+.pg-node__head { font-family: var(--font-display); font-size: 1.0625rem; line-height: 1; white-space: nowrap; }
 .pg-node__sub { font-size: 0.8125rem; line-height: 1.35; font-weight: 500; }
 
 @media (prefers-reduced-motion: reduce) { .pg__signal { animation: none; } }

@@ -116,7 +116,7 @@ function PixelMap({ source, regions }) {
 
 const timeOf = (theme) => (theme === 'light' ? 'day' : 'night')
 
-export default function MappingStage({ project, lang, title, flip }) {
+export default function MappingStage({ project, lang, title }) {
   const t = strings.mapping
   const cfg = project.mapping || {}
   const modes = (cfg.modes || DEFAULT_MODES).filter((m) => ALL_MODES.includes(m))
@@ -224,9 +224,8 @@ export default function MappingStage({ project, lang, title, flip }) {
           </div>
         </div>
       </figure>
-      <div className={`axis${flip ? ' axis--flip' : ''}`}>
-        <h2 className="axis__k">{title}</h2>
-        <div className="axis__v mapx__text">
+      <div className="mapx__text">
+        <h2 className="mapx__title">{title}</h2>
           <div>
             <p>{t.intro[lang]}</p>
             <h3 className="mapx__name">{info.name[lang]}</h3>
@@ -239,7 +238,6 @@ export default function MappingStage({ project, lang, title, flip }) {
             {webgl && source ? <PixelMap source={source} regions={regions} /> : <div className="mapping-card__pixelmap" />}
             <p className="mapx__cap">{t.pixelMap[lang]}</p>
           </div>
-        </div>
       </div>
     </section>
   )

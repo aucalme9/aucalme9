@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import Crosshair from './components/Crosshair'
 import Home from './pages/Home'
 import ProjectsList from './pages/ProjectsList'
 import ProjectDetail from './pages/ProjectDetail'
@@ -53,6 +54,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <Crosshair />
     </>
   )
 }

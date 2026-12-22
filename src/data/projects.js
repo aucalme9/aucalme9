@@ -1,5 +1,5 @@
 // ============================================================================
-//  프로젝트 데이터 (외주 / 수상 / 졸업전시 / 오디오 리액티브 스터디 / 자동화 5개 수록)
+//  프로젝트 데이터 (외주 / 수상 / 졸업전시 / 오디오 리액티브 스터디 4개 수록)
 //  이 파일의 값만 교체하면 홈 · 목록 · 상세 페이지 전체에 자동 반영됩니다.
 //
 //  ── 무엇을 어디서 바꾸나 ──────────────────────────────────────────────
@@ -19,7 +19,7 @@
 //
 //  ── 이미지 / 영상 파일 넣는 위치 [미디어첨부] ────────────────────────
 //   public/assets/projects/<폴더>/{cover|process|result}/파일명
-//     폴더: outsourcing (외주) / award (수상) / graduation (졸업전시) / audio-study (스터디) / ald (자동화)
+//     폴더: outsourcing (외주) / award (수상) / graduation (졸업전시) / audio-study (스터디)
 //   경로는 '/assets/projects/award/result/still-01.jpg' 처럼 public 다음부터 적습니다.
 //     - cover          : 썸네일 · 영상 재생 전 이미지로 쓰는 대표 이미지 1장 (스틸컷 중 하나를 그대로 지정해도 됨)
 //     - gallery[]      : 상세 페이지 스틸컷 (여러 장, 순서대로 표시)
@@ -236,7 +236,7 @@ export const projects = [
       'TouchDesigner로 소리에 반응하는 법을 익혀 간 네 편의 기록',
       'Four pieces documenting how I learned to make visuals respond to sound in TouchDesigner',
     ),
-    nextProject: 'ald-autolinedata',
+    nextProject: 'outsourcing-project',
     cover: '/assets/projects/audio-study/result/ply-01.jpg',
     video: {                 // 4편 — 플레이어 아래 카드로 전환, 끝나면 다음 편 자동 재생
       src: [
@@ -285,67 +285,6 @@ export const projects = [
         t('PLY 포인트 클라우드를 불러와 소리에 반응하도록 접목', 'PLY point clouds brought in and made to react to sound'),
         t('MIDI 컨트롤러 연결 — 반응 위에 손으로 강약 · 전환을 더하는 실시간 조작', 'MIDI controller — live dynamics and transitions layered by hand'),
         t('작곡하는 친구와 곡 구조에 맞춘 협업 영상 제작', 'Collaborative videos matched to song structure with a composer friend'),
-      ],
-    },
-  },
-
-  // ── 05 — ALD (AutoLineData) — 업무 자동화 ─────────────────────────────
-  //  도면 캡처는 쓰지 않음 (터널명 · 도면번호 · 발주처 노출 방지) — 대표 이미지는 단계 구성도
-  {
-    slug: 'ald-autolinedata',
-    index: '05',
-    year: '2026',
-    categoryLabel: t('Automation / CAD Tooling', 'Automation / CAD Tooling'),
-    tools: ['AutoLISP', 'AutoCAD LT 2027'],
-    role: t(
-      '로드텍 재직 중 자체 진행 — 기존 리습을 만들고 관리하던 대리의 리습과 직접 만든 리습을 통합해 설계 · 개발 · 검증 (2026.11 – 2026.12), 현재 전반 관리 · 개발 담당',
-      'Self-initiated at Rodtech — merged the routines built and maintained by a senior colleague with my own, then designed, developed and verified the system (Nov – Dec 2026); I now lead its maintenance and development',
-    ),
-    title: t('ALD — AutoLineData', 'ALD — AutoLineData'),
-    subtitle: t(
-      '터널라이닝 손상도면 반자동화 시스템',
-      'A semi-automated system for tunnel-lining damage drawings',
-    ),
-    nextProject: 'outsourcing-project', // 마지막 → 첫 프로젝트로 순환
-    cover: '/assets/projects/ald/cover/ald-system.png',
-    // 프로세스 노드 그래프 — 단계 명령 구성 (TEST KIT → ALD0 은 전 단계 무인 재실행)
-    flow: {
-      nodes: [
-        { id: 'line', label: 'LINE DATA', sub: t('사진 대조로 새로 그린 손상 데이터', 'New damage data traced from photos'), col: 0, row: 0, type: 'source' },
-        { id: 'orig', label: 'ORIGINAL DWG', sub: t('이전 연도 원본 도면', 'Previous year’s drawing'), col: 0, row: 2, type: 'source' },
-        { id: 'a01', label: 'ALD0 · ALD1', sub: t('시트 인식 · 라인데이터 정리 (XDATA 저장)', 'Sheet setup · clean line data (XDATA)'), col: 1, row: 0, type: 'process' },
-        { id: 'a2', label: 'ALD2', sub: t('원본 시트를 라인데이터 기준으로 정합', 'Fit the original sheet to the line data'), col: 1, row: 2, type: 'process' },
-        { id: 'a3', label: 'ALD3 — MANUAL', sub: t('기존 · 신규 손상 비교판정은 사람이', 'Old vs. new damage — judged by a person'), col: 2, row: 1, type: 'source' },
-        { id: 'a4', label: 'ALDDA · ALD4', sub: t('손상명 배치 · 물량표 · 도면번호 갱신', 'Label layout · quantity table · sheet no.'), col: 3, row: 1, type: 'process' },
-        { id: 'a56', label: 'ALD5 · ALD6', sub: t('전체 점검 · 형태 복구 · 번호 정리', 'Full check · repair · renumbering'), col: 4, row: 0, type: 'output' },
-        { id: 'kit', label: 'TEST KIT', sub: t('전 단계 무인 실행 · 기록 · 감지', 'Unattended run · logs · checks'), col: 4, row: 2, type: 'process' },
-      ],
-      edges: [['line', 'a01'], ['orig', 'a2'], ['a01', 'a3'], ['a2', 'a3'], ['a3', 'a4'], ['a4', 'a56'], ['a4', 'kit'], ['kit', 'a01']],
-    },
-    fields: {
-      overview: t(
-        'ALD는 매년 손으로 하던 터널 점검 도면 갱신을 단계 명령으로 나눠 반자동으로 처리하는 AutoLISP 시스템입니다. 1km 구간에 약 10시간 걸리던 작업이 4시간가량으로 줄었고, 수작업을 병행할 때 정확도는 96%였습니다.',
-        'ALD is an AutoLISP system that splits the yearly, hand-done update of tunnel inspection drawings into step commands and processes it semi-automatically. Work that took about 10 hours per 1 km now takes around 4, with 96% accuracy when combined with manual checks.',
-      ),
-      concept: t(
-        '터널라이닝 정밀점검에서는 사진을 대조해 새로 그린 손상 데이터(라인데이터)를 이전 연도 원본 도면에 옮기는 작업을 해마다 반복합니다. 손상선 맞추기, 손상명 배치, 손상물량표 기입, 도면번호 갱신이 모두 수작업이었고, 도면마다 시트 양식이 달라 기존 개별 리습은 도면이 바뀔 때마다 실패했습니다. 그래서 기준부터 정했습니다. 가장 정확한 라인데이터는 스케일만 허용하고, 원본 도면을 라인데이터의 천단부 구간에 맞춰 변형합니다. 작업 환경이 AutoCAD LT라서 완전 자동화 대신 사람이 판단할 지점을 남기는 반자동 체계를 목표로 했고, 정확도 기준은 90%로 잡았습니다.',
-        'In detailed tunnel-lining inspections, new damage data (line data) traced against photos is moved onto the previous year’s drawing every year. Aligning damage lines, placing labels, filling in the quantity table and updating sheet numbers were all manual, and because every drawing used a different sheet format, the existing one-off LISP routines broke whenever the drawing changed. So I set the rules first: the line data — the most accurate source — may only be scaled, and the original drawing is deformed to fit the line data’s crown section. Since the team works in AutoCAD LT, I aimed for a semi-automated system that leaves decision points to a person, with an accuracy target of 90%.',
-      ),
-      process: t(
-        'ALD0 시트 인식 → ALD1 라인데이터 정리(분할 · 병합 · 손상명 · 해치, 손상마다 원래 값과 소속을 XDATA로 저장) → ALD2 원본 시트 정합 → ALDDA 손상명 겹침 없이 배치 → ALD4 손상물량표 표준 양식 기입 · 도면번호와 점검명 갱신 → ALD5 전체 점검과 형태 복구 → ALD6 삭제 · 보수된 손상 번호 정리. 오판이 가장 많은 기존 · 신규 손상 비교판정(ALD3)은 자동화에서 빼고 사람이 판단하도록 남겼습니다. 수정이 쌓이면서 이전에 고친 부분이 다시 깨지는 것을 잡기 위해, 전 단계를 무인으로 돌리고 단계별 시간 · 질문과 응답 · 레이어별 객체 수 변화를 기록하는 시험 키트를 만들었습니다.',
-        'ALD0 sheet setup → ALD1 line-data cleanup (split, merge, labels, hatches; each damage keeps its original values and membership in XDATA) → ALD2 fitting the original sheet → ALDDA non-overlapping label layout → ALD4 standard quantity table, sheet numbers and inspection name → ALD5 full check and shape repair → ALD6 renumbering removed or repaired damage. Comparing old and new damage (ALD3) produced the most misjudgements, so it was taken out of the automation and left to a person. To catch earlier fixes breaking again as changes piled up, I built a test kit that runs every step unattended and logs time, prompts and answers, and object counts per layer.',
-      ),
-      result: t(
-        '1km당 작업시간 약 10시간 → 4시간가량. 시험 도면 148건에서 무인 실행 정확도는 평균 70%, 수작업을 병행하면 96%로 목표 90%를 넘겼고, 두 수치의 차이는 반자동을 목표로 잡은 판단이 맞았다는 근거가 되었습니다. 이후 신규 인력을 위한 사용 매뉴얼을 쓰고, 흩어져 있던 리습을 리본 · 툴바가 있는 설치형 플러그인으로 묶었습니다. 이 성과로 11월에 끝날 예정이던 계약이 시스템의 완성과 보완을 맡는 조건으로 연장됐습니다.',
-        'Around 10 hours per 1 km down to about 4. Across 148 test drawings, unattended accuracy averaged 70% and reached 96% with manual checks — above the 90% target — and the gap between the two confirmed that aiming for semi-automation was right. I then wrote a user manual for new staff and bundled the scattered routines into an installable plugin with a ribbon and toolbar. As a result, my contract — due to end in November — was extended on the condition that I complete and refine the system.',
-      ),
-      keyWork: [
-        t('라인데이터 비율 고정 — 짧은 쪽을 늘려 맞추던 로직을 지우고, 원본만 변형하는 원칙으로 정합 로직을 다시 세움', 'Fixed line-data proportions — dropped the stretch-the-shorter-one logic and rebuilt fitting so only the original deforms'),
-        t('확대 후 값 보존 — 약 300배 확대 시 값이 달라지는 문제를 첫 단계 XDATA 저장으로 해결', 'Value preservation — values drifted after ~300× scaling; stored originals in XDATA at the first step'),
-        t('실행 순서 오류 — 불필요 레이어 삭제가 레이어 변환보다 먼저 실행돼 신규 손상이 지워지던 순서를 바로잡음', 'Execution order — layer cleanup ran before conversion and wiped new damage; reordered'),
-        t('정리 범위 제한 — 연도가 다른 손상명이 섞여 번호가 사라지지 않게 같은 레이어끼리만 정리', 'Scoped cleanup — labels from different years mixed and lost numbers; limited to the same layer'),
-        t('LT 2027 전용 오류 — 변수에 담은 함수 호출이 막히던 문제를 원래 함수 재정의 방식으로 해결', 'LT 2027-only error — calling functions stored in variables failed; redefined the original functions instead'),
-        t('시험 키트 — 질문 함수 6개 자동 응답, 처리 안 된 단계 감지, 원본 보존 · 설정 복구', 'Test kit — auto-answers six prompt functions, flags steps that did nothing, never overwrites originals, restores settings'),
       ],
     },
   },

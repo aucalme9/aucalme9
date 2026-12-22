@@ -1,25 +1,14 @@
 /* 작업 목록 — 구조는 WorkIndex.jsx */
-.wi__plan { width: 100%; height: auto; }
-.wi-room { cursor: pointer; }
-.wi-room .plan__room { transition: opacity 260ms var(--ease); }
-.wi-room image { opacity: 0; transition: opacity 260ms var(--ease); pointer-events: none; }
-.wi-room.is-on image { opacity: 1; }
-.has-on .wi-room:not(.is-on) .plan__room { opacity: 0.2; }
-
-.wi__list { margin-top: clamp(2rem, 5vw, 5rem); }
-.wi__row {
-  display: grid;
-  grid-template-columns: minmax(0, 60fr) minmax(0, 20fr) minmax(0, 20fr);
-  gap: 0.25rem clamp(1rem, 2.5vw, 3rem);
-  align-items: end;
-  padding-block: clamp(0.7rem, 1.3vw, 1.3rem);
-  transition: opacity 260ms var(--ease);
-}
-.has-on .wi__row:not(.is-on) { opacity: 0.34; }
-.wi__title { font-size: clamp(2rem, 4.5vw, 7rem); line-height: 0.98; }
-.wi__sub { font-weight: 600; line-height: 1.45; }
-.wi__meta { color: var(--c-ink-2); font-size: 0.9375rem; line-height: 1.5; }
-
-@media (max-width: 900px) {
-  .wi__row { grid-template-columns: 1fr; padding-block: 1.1rem; }
-}
+.wi { padding-top: clamp(1rem, 5vw, 5rem); }
+.wi__sec { width: 100%; padding-inline: var(--gutter); height: auto; }
+.wi__sec .sec__room { cursor: pointer; }
+.wi__sec image { transition: opacity var(--t); }
+.has-on .sec__room:not(.is-on) image { opacity: 0.12; }
+.wi__list { padding: clamp(1.5rem, 3.5vw, 4rem) var(--gutter); }
+.wi__row { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 24fr) minmax(0, 22fr); gap: var(--space-3); align-items: baseline; padding-block: 0.9rem; line-height: 1.5; transition: opacity var(--t); }
+.wi__list li + li { border-top: 1px solid currentColor; }
+.has-on .wi__row:not(.is-on) { opacity: 0.45; }
+.wi__title { font-size: clamp(1.875rem, 4vw, 5rem); }
+.wi__sub { font-weight: 600; }
+.wi__meta { font-size: 0.9375rem; }
+@media (max-width: 800px) { .wi__row { grid-template-columns: 1fr; gap: 0.35rem; padding-block: 1.25rem; } }

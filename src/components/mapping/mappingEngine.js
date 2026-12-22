@@ -279,9 +279,9 @@ const THEMES = {
     bloomMedia: { strength: 0.35, radius: 0.35, threshold: 0.7 }, screenMedia: 1.0,
   },
   day: {
-    bg: 0xc6c8c6, fogNear: 34, fogFar: 95,
-    floor: 0xa3a5aa, floorRough: 0.92, floorMetal: 0,
-    grid: 0x8a8c92, structure: 0x4a4b52, figure: 0x55565e,
+    bg: 0xf5dc6b, fogNear: 34, fogFar: 95,
+    floor: 0xe2ca5e, floorRough: 0.92, floorMetal: 0,
+    grid: 0x6b5f2a, structure: 0x111111, figure: 0x111111,
     ambient: 0.75, hemi: 0.9, sun: 2.4, sunColor: 0xffffff, shadows: true,
     spill: 0.15, bloom: { strength: 0.18, radius: 0.4, threshold: 0.75 }, screen: 1.0, beam: 0.0, gridOpacity: 0.45,
     bloomMedia: { strength: 0.1, radius: 0.3, threshold: 0.85 }, screenMedia: 0.95,
@@ -310,7 +310,7 @@ export function createMappingEngine({ container, source, modes: modeList = Objec
 
   // 자연광: 전체 밝기 + 하늘/땅 반사 + 해(낮) / 달빛(밤)
   const ambient = new THREE.AmbientLight(0xffffff)
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a90)
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a80)
   const sun = new THREE.DirectionalLight(0xffffff)
   sun.position.set(14, 22, 12)
   sun.shadow.mapSize.set(1024, 1024)

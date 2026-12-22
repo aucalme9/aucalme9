@@ -1,42 +1,36 @@
 /* 맵핑 예시 — 구조는 MappingStage.jsx. 위: 3D 뷰어(화면 전체 폭) / 아래: 설명 · 픽셀맵 */
-.mapping__stage { position: relative; height: var(--mapping-h); overflow: hidden; background: var(--c-sunk); }
+.mapping__stage { position: relative; height: var(--mapping-h); overflow: hidden; background: var(--c-bg); }
 .mapping__viewport { position: absolute; inset: 0; cursor: grab; }
 .mapping__viewport:active { cursor: grabbing; }
 .mapping__fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-4); text-align: center; }
 
 .mapping__corner { position: absolute; z-index: 1; top: 0; left: 0; }
 .mapping__modes { display: flex; }
-.mapping__mode {
-  min-height: 64px;
-  padding: 0 clamp(1rem, 2vw, 2rem);
-  background: var(--c-bg);
-  color: var(--c-ink-2);
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 0.8rem + 0.8vw, 1.625rem);
-  white-space: nowrap;
-}
-.mapping__mode:hover { color: var(--c-ink); }
+.mapping__mode { min-height: 64px; padding: 0 clamp(1rem, 2vw, 2rem); background: var(--c-bg); border: 2px solid var(--c-ink); border-top: 0; font-family: var(--font-display); font-size: clamp(1.0625rem, 0.8rem + 1vw, 1.75rem); white-space: nowrap; }
+.mapping__mode + .mapping__mode { border-left: 0; }
+.mapping__mode:first-child { border-left: 0; }
+.mapping__mode:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .mapping__mode[aria-selected='true'] { background: var(--c-ink); color: var(--c-bg); }
 
-.mapping__zoom { position: absolute; z-index: 1; right: 0; bottom: 0; display: flex; }
-.mapping__btn { min-width: 56px; height: 56px; padding: 0 16px; background: var(--c-bg); font-weight: 700; font-size: 1.25rem; line-height: 1; }
+.mapping__zoom { position: absolute; z-index: 1; right: 0; bottom: 0; display: flex; border: 2px solid var(--c-ink); border-width: 2px 0 0 2px; }
+.mapping__btn { min-width: 56px; height: 54px; padding: 0 16px; background: var(--c-bg); font-weight: 600; font-size: 1.25rem; line-height: 1; }
 .mapping__btn:hover { background: var(--c-ink); color: var(--c-bg); }
 .mapping__btn--time { font-size: 1rem; }
 .mapping__mode:focus-visible, .mapping__btn:focus-visible { outline-offset: -8px; }
 
-.mapping__hint { position: absolute; z-index: 1; left: var(--gutter); bottom: 18px; display: flex; gap: 1.25rem; font-weight: 600; pointer-events: none; }
-.mapping__hint-src { color: var(--c-ink-2); }
+.mapping__hint { position: absolute; z-index: 1; left: var(--gutter); bottom: 14px; display: flex; gap: 1.25rem; font-weight: 600; pointer-events: none; }
 
-.mapx__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 4rem); }
-.mapx__name { margin: 2rem 0 0.6rem; font-size: 1.5rem; }
+.mapx__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.3fr); gap: var(--space-4); padding: var(--space-4) var(--gutter); border-block: 2px solid var(--c-ink); }
+.mapx__title { font-size: var(--fs-h2); }
+.mapx__name { margin: 1.5rem 0 0.4rem; font-size: 1.5rem; }
 .mapx__facts { margin-top: 1rem; }
 .mapx__facts div { display: flex; gap: 1em; }
-.mapx__facts dt { min-width: 7em; color: var(--c-ink-2); }
+.mapx__facts dt { min-width: 7em; }
 .mapx__facts dd { font-weight: 700; }
 .mapping-card__pixelmap { width: 100%; aspect-ratio: 2 / 1; background: #000; }
-.mapx__cap { margin-top: 0.75rem; color: var(--c-ink-2); font-size: 0.9375rem; line-height: 1.5; }
+.mapx__cap { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; }
 
-@media (max-width: 1100px) { .mapx__text { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .mapx__text { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   .mapping__mode { min-height: 52px; }
   .mapping__btn { min-width: 48px; height: 48px; }

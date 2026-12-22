@@ -6,14 +6,14 @@
 .project-video--empty { position: relative; }
 
 /* 하이라이트 / 전체 영상 전환 */
-.project-video__parts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.project-video__parts { border-bottom: 2px solid var(--c-ink); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .pv-tab {
   min-height: 64px;
   padding: 0 var(--gutter);
   text-align: left;
   font-family: var(--font-display);
   font-size: clamp(1rem, 0.8rem + 0.9vw, 1.75rem);
-  color: var(--c-ink-2);
+  
 }
 .pv-tab:hover { color: var(--c-ink); }
 .pv-tab[aria-selected='true'] { background: var(--c-ink); color: var(--c-bg); }

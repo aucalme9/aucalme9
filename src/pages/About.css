@@ -1,40 +1,36 @@
 /* 소개 — 구조는 About.jsx */
-.ab { --ax: 30%; }
-.ab-open { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding: var(--space-4) var(--gutter) clamp(2rem, 5vw, 5rem); }
-.ab-title { font-size: clamp(6rem, 30vw, 34rem); line-height: 0.86; letter-spacing: -0.04em; margin-left: -0.03em; }
-:lang(en) .ab-title { font-size: clamp(5rem, 24vw, 28rem); }
-.ab-role { font-size: var(--fs-lead); font-weight: 600; line-height: 1.35; }
+.ab-open { padding: var(--gutter); display: grid; gap: 1.75rem; }
+.ab-open__room { width: min(100%, calc((100svh - var(--hd-h) - var(--gutter) * 2 - clamp(120px, 11vw, 190px)) * var(--rw) / var(--rh))); justify-self: end; }
+.ab-open__text { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.5rem 2rem; font-size: var(--fs-lead); font-weight: 600; line-height: 1.35; }
+.ab-open h1 { font-size: var(--fs-h1); line-height: 1; }
 
+.ab-sheet { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 27vw, 480px); border-bottom: 2px solid var(--c-ink); }
+.ab-main { padding: var(--space-6) var(--gutter); display: grid; gap: clamp(3rem, 6vw, 6.5rem); }
+.ab-statement { font-size: clamp(1.375rem, 1rem + 1.6vw, 2.625rem); line-height: 1.5; font-weight: 500; }
 .ab-line { display: block; }
-.ab-statement { font-size: var(--fs-lead); line-height: 1.5; font-weight: 500; }
-.ab-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: var(--space-3); font-weight: 600; }
-.ab-skill { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: 0.25rem 1.5rem; }
-.ab-skill + .ab-skill { margin-top: 1.1rem; }
-.ab-skill h3 { font-family: var(--font-body); font-weight: 800; font-size: 1em; line-height: inherit; letter-spacing: 0; }
+.ab-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.5rem; }
+.ab-main h2, .ab-work > h2 { font-size: var(--fs-h2); margin-bottom: 1.25rem; }
+.ab-main section:not(:first-child) p { max-width: 46em; }
+.ab-skills { border-left: 2px solid var(--c-ink); display: flex; flex-direction: column; }
+.ab-skills h2 { flex: 1; padding: 1.25rem; font-size: var(--fs-h2); }
+.ab-skills > div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1rem; padding: 0.9rem 1.25rem 1rem; border-top: 1px solid var(--c-ink); }
+.ab-skills h3 { font: 600 0.9375rem/1.6 var(--font-body); letter-spacing: 0; word-spacing: 0; }
+.ab-skills li { font-size: 0.9375rem; line-height: 1.6; }
 
-/* 작업 흐름 — 계단 단면. 한 단이 한 단계, 글은 디딤판 위에 섬 */
-.ab-work { padding: var(--space-6) var(--gutter) var(--space-4); }
-.ab-work__title { position: relative; font-size: var(--fs-h1); text-align: right; margin-bottom: -0.4em; }
-.ab-stair { --text: 21rem; --step: calc((100% - var(--text)) / (var(--n) - 1)); }
-.ab-stair li {
-  position: relative;
-  margin-left: calc(var(--step) * var(--i));
-  width: var(--text);
-  padding: 1.5rem 0 calc(var(--wall) + 0.6rem) calc(var(--wall) + 0.9rem);
-}
-.ab-stair li::before, .ab-stair li::after { content: ''; position: absolute; left: 0; bottom: 0; background: var(--c-ink); }
-.ab-stair li::before { top: calc(var(--wall) * -1); width: var(--wall); }
-.ab-stair li:first-child::before { display: none; }
-.ab-stair li::after { height: var(--wall); width: calc((100vw - 2 * var(--gutter) - var(--text)) / (var(--n) - 1) + var(--wall)); }
-.ab-stair li:last-child::after { width: 100%; }
-.ab-stair h3 { font-size: 1.5rem; }
-.ab-stair p { margin-top: 0.4rem; line-height: 1.5; }
+.ab-work { padding: var(--space-6) var(--gutter); }
+.ab-work ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) clamp(1rem, 2vw, 2.5rem); }
+.ab-work h3 { margin: 0.75rem 0 0.25rem; font-size: 1.5rem; }
+.ab-work p { line-height: 1.55; }
+.ev { width: 100%; border: 1px solid var(--c-ink); }
+.ev line, .ev rect, .ev polyline { fill: none; stroke: var(--c-ink); vector-effect: non-scaling-stroke; }
+.ev-thin line { stroke-width: 1px; } .ev-line * { stroke-width: 2px; }
+.ev-dot { fill: var(--c-line); }
+.ev .ev-red, .ev .ev-red rect { stroke: var(--c-line); stroke-width: 3px; }
+.ev-dash rect { stroke-dasharray: 8 6; }
 
-@media (max-width: 900px) {
-  .ab-work__title { text-align: left; margin-bottom: 0.4em; font-size: clamp(3rem, 15vw, 6rem); }
-  .ab-stair { --text: min(17rem, 72vw); }
-  .ab-stair li { padding-top: 1.25rem; }
+@media (max-width: 1000px) {
+  .ab-sheet { grid-template-columns: 1fr; }
+  .ab-skills { border-left: 0; border-top: 2px solid var(--c-ink); }
+  .ab-work ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 640px) {
-  .ab-skill { grid-template-columns: 1fr; }
-}
+@media (max-width: 480px) { .ab-work h3 { font-size: 1.1875rem; } .ab-work p { font-size: 0.9375rem; } }

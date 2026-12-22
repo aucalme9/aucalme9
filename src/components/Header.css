@@ -1,55 +1,22 @@
 /* 상단바 — 구조는 Header.jsx */
-.hd {
-  position: sticky;
-  z-index: 50;
-  top: 0;
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 3vw, 44px);
-  height: var(--hd-h);
-  padding-inline: var(--gutter);
-  background: var(--c-bg);
-  transition: background-color 600ms var(--ease);
-}
-.is-home .hd { position: fixed; inset: 0 0 auto; background: none; }
-/* 영상 위에서도 읽히도록 자막과 같은 번짐 */
-.is-home .hd__link { text-shadow: 0 0 3px var(--c-bg), 0 0 8px var(--c-bg), 0 0 16px var(--c-bg), 0 0 28px var(--c-bg); }
-.is-home .hd__plan .plan { overflow: visible; filter: drop-shadow(0 0 3px var(--c-bg)) drop-shadow(0 0 8px var(--c-bg)); }
-
-.hd__plan { display: flex; align-items: center; min-height: 44px; }
-.hd__plan .plan { height: 24px; }
+.hd { position: sticky; z-index: 50; top: 0; display: flex; align-items: center; gap: clamp(14px, 3vw, 44px); height: var(--hd-h); padding-inline: var(--gutter); background: var(--c-bg); }
+.is-home .hd { position: fixed; inset: 0 0 auto; }
+.hd__logo { display: flex; align-items: center; min-height: 44px; }
+.hd__logo .sec { height: 26px; width: auto; }
 .hd__nav { display: flex; gap: clamp(12px, 2vw, 32px); margin-left: auto; }
 .hd__tools { display: flex; gap: clamp(12px, 2vw, 32px); }
-.hd__link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: 1rem;
-  white-space: nowrap;
-}
-.hd__link::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 7px;
-  height: 4px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--t);
-}
+.hd__link { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+.hd__link::after { content: ''; position: absolute; inset: auto 0 9px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--t); }
 .hd__link:hover::after, .hd__link.active::after { transform: none; }
 
 /* 현재 위치 */
-[data-room] .hd .plan__room { opacity: 0.26; }
-[data-room='1'] .hd .plan__room:nth-child(1),
-[data-room='2'] .hd .plan__room:nth-child(2),
-[data-room='3'] .hd .plan__room:nth-child(3),
-[data-room='4'] .hd .plan__room:nth-child(4),
-[data-room='5'] .hd .plan__room:nth-child(5) { opacity: 1; }
+[data-room='desk'] .hd [data-r='desk'] .sec__void,
+[data-room='0'] .hd [data-r='0'] .sec__void,
+[data-room='1'] .hd [data-r='1'] .sec__void,
+[data-room='2'] .hd [data-r='2'] .sec__void,
+[data-room='3'] .hd [data-r='3'] .sec__void { fill: var(--c-line); }
 
 @media (max-width: 640px) {
-  .hd__plan .plan { height: 19px; }
+  .hd__logo .sec { height: 19px; }
   .hd__link { font-size: 0.9375rem; }
 }

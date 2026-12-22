@@ -1,11 +1,17 @@
 /* 연락 — 구조는 Contact.jsx */
-.ct { --ax: 38%; min-height: calc(100svh - var(--hd-h) - 7rem); display: flex; flex-direction: column; justify-content: space-between; }
-.ct-open { padding: clamp(2rem, 9vh, 7rem) var(--gutter) var(--space-4); }
-.ct-body { font-size: var(--fs-lead); font-weight: 600; line-height: 1.4; }
-/* 메일 주소가 화면 폭에 꼭 맞는 크기 */
-.ct-mail { display: block; margin: 0.35em 0 0.3em -0.04em; font-size: calc((100vw - 2 * var(--gutter)) / 10.9); white-space: nowrap; letter-spacing: -0.02em; }
-.ct-mail:hover { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
-.ct-copy { min-height: 44px; font-weight: 700; }
-.ct-list { display: grid; gap: 0.9rem; }
-.ct-item { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 1.25rem; }
-.ct-item .display { font-size: var(--fs-h2); }
+.ct { min-height: calc(100svh - var(--hd-h)); display: flex; flex-direction: column; }
+.ct-sky { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; padding: 2rem var(--gutter) 0; min-height: 26svh; }
+.ct-sec { height: clamp(90px, 16svh, 180px); width: auto; }
+.ct-sky .ct-sec--column { display: none; }
+.ct-ground { padding: 2.5rem var(--gutter) 3rem; }
+.ct-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.ct-body { font-size: 1.1875rem; font-weight: 600; }
+.ct-dim { margin: 1.25rem 0 2.5rem; container-type: inline-size; }
+.ct-mail { display: block; font-family: var(--font-display); font-size: 10.9cqw; line-height: 1.2; letter-spacing: -0.05em; white-space: nowrap; }
+.ct-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--space-4); }
+.ct-lists h2 { font: 600 0.9375rem/1.6 var(--font-body); letter-spacing: 0; word-spacing: 0; }
+.ct-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid currentColor; }
+.ct-item span:first-child { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.04em; }
+.ct-item:hover span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+@media (max-width: 640px) { .ct-lists { grid-template-columns: 1fr; } }
+@media (orientation: portrait) { .ct-sky .ct-sec--row { display: none; } .ct-sky .ct-sec--column { display: block; height: 30svh; } }
